@@ -1,0 +1,1103 @@
+{
+  "meta": {
+    "source": "Stanford_Online_Products Ebay_test.csv",
+    "seed": 0,
+    "n_superclasses": 8,
+    "instances_per_superclass": 4,
+    "n_queries": 32,
+    "n_gallery_unique": 451,
+    "note": "query 为中心方形裁剪模拟官方特写；合成难负(挖空)见 synth_negatives.py"
+  },
+  "queries": [
+    {
+      "query_class_id": 11360,
+      "super_class_id": 1,
+      "query": {
+        "path": "bicycle_final/252039743931_0.JPG",
+        "crop": "center_square",
+        "resize": 512
+      },
+      "positives": [
+        "bicycle_final/252039743931_1.JPG",
+        "bicycle_final/252039743931_10.JPG",
+        "bicycle_final/252039743931_11.JPG",
+        "bicycle_final/252039743931_2.JPG",
+        "bicycle_final/252039743931_3.JPG",
+        "bicycle_final/252039743931_4.JPG",
+        "bicycle_final/252039743931_5.JPG",
+        "bicycle_final/252039743931_6.JPG",
+        "bicycle_final/252039743931_7.JPG",
+        "bicycle_final/252039743931_8.JPG",
+        "bicycle_final/252039743931_9.JPG"
+      ],
+      "hard_negatives_same_class_swap": [
+        "bicycle_final/321809406702_5.JPG",
+        "bicycle_final/331600393314_7.JPG",
+        "bicycle_final/331600393314_5.JPG",
+        "bicycle_final/331600393314_4.JPG",
+        "bicycle_final/321809406702_7.JPG"
+      ],
+      "distractors": [
+        "cabinet_final/321821183526_4.JPG",
+        "mug_final/301708481536_7.JPG",
+        "cabinet_final/252048890083_6.JPG",
+        "cabinet_final/400888350577_5.JPG",
+        "lamp_final/261415586900_1.JPG",
+        "cabinet_final/231538287388_1.JPG",
+        "mug_final/261327482437_3.JPG",
+        "kettle_final/262007715277_1.JPG",
+        "coffee_maker_final/321833048774_2.JPG",
+        "kettle_final/261626051661_4.JPG"
+      ]
+    },
+    {
+      "query_class_id": 11584,
+      "super_class_id": 1,
+      "query": {
+        "path": "bicycle_final/291366427665_0.JPG",
+        "crop": "center_square",
+        "resize": 512
+      },
+      "positives": [
+        "bicycle_final/291366427665_1.JPG",
+        "bicycle_final/291366427665_2.JPG"
+      ],
+      "hard_negatives_same_class_swap": [
+        "bicycle_final/252039743931_3.JPG",
+        "bicycle_final/252039743931_8.JPG",
+        "bicycle_final/321809406702_11.JPG",
+        "bicycle_final/321809406702_5.JPG",
+        "bicycle_final/252039743931_1.JPG"
+      ],
+      "distractors": [
+        "coffee_maker_final/281244352210_3.JPG",
+        "coffee_maker_final/321659416535_0.JPG",
+        "chair_final/301381026380_10.JPG",
+        "mug_final/301591704866_9.JPG",
+        "lamp_final/321471205667_3.JPG",
+        "cabinet_final/391215782999_7.JPG",
+        "cabinet_final/371390992416_0.JPG",
+        "kettle_final/252050149536_5.JPG",
+        "mug_final/261997910030_5.JPG",
+        "mug_final/252045530232_1.JPG"
+      ]
+    },
+    {
+      "query_class_id": 11713,
+      "super_class_id": 1,
+      "query": {
+        "path": "bicycle_final/321809406702_0.JPG",
+        "crop": "center_square",
+        "resize": 512
+      },
+      "positives": [
+        "bicycle_final/321809406702_1.JPG",
+        "bicycle_final/321809406702_10.JPG",
+        "bicycle_final/321809406702_11.JPG",
+        "bicycle_final/321809406702_2.JPG",
+        "bicycle_final/321809406702_3.JPG",
+        "bicycle_final/321809406702_4.JPG",
+        "bicycle_final/321809406702_5.JPG",
+        "bicycle_final/321809406702_6.JPG",
+        "bicycle_final/321809406702_7.JPG",
+        "bicycle_final/321809406702_8.JPG",
+        "bicycle_final/321809406702_9.JPG"
+      ],
+      "hard_negatives_same_class_swap": [
+        "bicycle_final/331600393314_4.JPG",
+        "bicycle_final/252039743931_11.JPG",
+        "bicycle_final/252039743931_9.JPG",
+        "bicycle_final/291366427665_1.JPG",
+        "bicycle_final/291366427665_2.JPG"
+      ],
+      "distractors": [
+        "mug_final/301705221592_2.JPG",
+        "kettle_final/262007001404_9.JPG",
+        "mug_final/301372176439_3.JPG",
+        "coffee_maker_final/252046989321_5.JPG",
+        "mug_final/301704693473_0.JPG",
+        "fan_final/301701838845_4.JPG",
+        "lamp_final/301706772692_2.JPG",
+        "cabinet_final/391218147313_6.JPG",
+        "kettle_final/400975986373_3.JPG",
+        "kettle_final/252033228447_10.JPG"
+      ]
+    },
+    {
+      "query_class_id": 11749,
+      "super_class_id": 1,
+      "query": {
+        "path": "bicycle_final/331600393314_0.JPG",
+        "crop": "center_square",
+        "resize": 512
+      },
+      "positives": [
+        "bicycle_final/331600393314_1.JPG",
+        "bicycle_final/331600393314_2.JPG",
+        "bicycle_final/331600393314_3.JPG",
+        "bicycle_final/331600393314_4.JPG",
+        "bicycle_final/331600393314_5.JPG",
+        "bicycle_final/331600393314_6.JPG",
+        "bicycle_final/331600393314_7.JPG"
+      ],
+      "hard_negatives_same_class_swap": [
+        "bicycle_final/252039743931_6.JPG",
+        "bicycle_final/321809406702_6.JPG",
+        "bicycle_final/321809406702_8.JPG",
+        "bicycle_final/321809406702_4.JPG",
+        "bicycle_final/321809406702_5.JPG"
+      ],
+      "distractors": [
+        "chair_final/390982099934_2.JPG",
+        "cabinet_final/271949266412_1.JPG",
+        "coffee_maker_final/391221052785_2.JPG",
+        "lamp_final/391132557228_4.JPG",
+        "cabinet_final/331615009809_0.JPG",
+        "cabinet_final/391214134738_11.JPG",
+        "chair_final/281505885233_1.JPG",
+        "chair_final/321147485723_0.JPG",
+        "cabinet_final/281738756774_11.JPG",
+        "cabinet_final/371375385007_1.JPG"
+      ]
+    },
+    {
+      "query_class_id": 12307,
+      "super_class_id": 2,
+      "query": {
+        "path": "cabinet_final/281676090725_0.JPG",
+        "crop": "center_square",
+        "resize": 512
+      },
+      "positives": [
+        "cabinet_final/281676090725_1.JPG",
+        "cabinet_final/281676090725_2.JPG",
+        "cabinet_final/281676090725_3.JPG",
+        "cabinet_final/281676090725_4.JPG",
+        "cabinet_final/281676090725_5.JPG",
+        "cabinet_final/281676090725_6.JPG",
+        "cabinet_final/281676090725_7.JPG",
+        "cabinet_final/281676090725_8.JPG"
+      ],
+      "hard_negatives_same_class_swap": [
+        "cabinet_final/291454083290_1.JPG",
+        "cabinet_final/291528419896_7.JPG",
+        "cabinet_final/291528419896_9.JPG",
+        "cabinet_final/291528419896_5.JPG",
+        "cabinet_final/391187784530_1.JPG"
+      ],
+      "distractors": [
+        "fan_final/400963292806_1.JPG",
+        "mug_final/321618704544_1.JPG",
+        "fan_final/252021555849_3.JPG",
+        "coffee_maker_final/331618636108_3.JPG",
+        "lamp_final/321806987780_0.JPG",
+        "fan_final/400742939433_2.JPG",
+        "mug_final/251876317745_1.JPG",
+        "mug_final/281763787544_0.JPG",
+        "lamp_final/251855271026_3.JPG",
+        "chair_final/261675741207_0.JPG"
+      ]
+    },
+    {
+      "query_class_id": 12390,
+      "super_class_id": 2,
+      "query": {
+        "path": "cabinet_final/291454083290_0.JPG",
+        "crop": "center_square",
+        "resize": 512
+      },
+      "positives": [
+        "cabinet_final/291454083290_1.JPG"
+      ],
+      "hard_negatives_same_class_swap": [
+        "cabinet_final/291528419896_9.JPG",
+        "cabinet_final/291528419896_2.JPG",
+        "cabinet_final/281676090725_5.JPG",
+        "cabinet_final/391187784530_1.JPG",
+        "cabinet_final/291528419896_5.JPG"
+      ],
+      "distractors": [
+        "fan_final/271668965509_0.JPG",
+        "bicycle_final/271933533351_2.JPG",
+        "fan_final/380973458104_3.JPG",
+        "chair_final/311184403761_5.JPG",
+        "coffee_maker_final/351484139088_1.JPG",
+        "lamp_final/261956245334_1.JPG",
+        "coffee_maker_final/252041477278_2.JPG",
+        "kettle_final/321837092319_3.JPG",
+        "lamp_final/331589569843_3.JPG",
+        "bicycle_final/400967075856_6.JPG"
+      ]
+    },
+    {
+      "query_class_id": 12416,
+      "super_class_id": 2,
+      "query": {
+        "path": "cabinet_final/291528419896_0.JPG",
+        "crop": "center_square",
+        "resize": 512
+      },
+      "positives": [
+        "cabinet_final/291528419896_1.JPG",
+        "cabinet_final/291528419896_10.JPG",
+        "cabinet_final/291528419896_11.JPG",
+        "cabinet_final/291528419896_2.JPG",
+        "cabinet_final/291528419896_3.JPG",
+        "cabinet_final/291528419896_4.JPG",
+        "cabinet_final/291528419896_5.JPG",
+        "cabinet_final/291528419896_6.JPG",
+        "cabinet_final/291528419896_7.JPG",
+        "cabinet_final/291528419896_8.JPG",
+        "cabinet_final/291528419896_9.JPG"
+      ],
+      "hard_negatives_same_class_swap": [
+        "cabinet_final/281676090725_1.JPG",
+        "cabinet_final/281676090725_2.JPG",
+        "cabinet_final/281676090725_3.JPG",
+        "cabinet_final/291454083290_1.JPG",
+        "cabinet_final/281676090725_4.JPG"
+      ],
+      "distractors": [
+        "mug_final/331618596950_1.JPG",
+        "chair_final/261318271868_9.JPG",
+        "bicycle_final/291521887282_2.JPG",
+        "chair_final/321598446386_3.JPG",
+        "coffee_maker_final/271957247428_1.JPG",
+        "chair_final/321520660294_3.JPG",
+        "lamp_final/281381331573_2.JPG",
+        "chair_final/271685841561_2.JPG",
+        "lamp_final/261888118411_5.JPG",
+        "chair_final/310437214674_0.JPG"
+      ]
+    },
+    {
+      "query_class_id": 12833,
+      "super_class_id": 2,
+      "query": {
+        "path": "cabinet_final/391187784530_0.JPG",
+        "crop": "center_square",
+        "resize": 512
+      },
+      "positives": [
+        "cabinet_final/391187784530_1.JPG"
+      ],
+      "hard_negatives_same_class_swap": [
+        "cabinet_final/291528419896_10.JPG",
+        "cabinet_final/291528419896_1.JPG",
+        "cabinet_final/291528419896_5.JPG",
+        "cabinet_final/291528419896_4.JPG",
+        "cabinet_final/291528419896_2.JPG"
+      ],
+      "distractors": [
+        "mug_final/271860781122_1.JPG",
+        "coffee_maker_final/321826819722_2.JPG",
+        "bicycle_final/400965653497_0.JPG",
+        "bicycle_final/281758071128_0.JPG",
+        "mug_final/371334137893_2.JPG",
+        "lamp_final/331569884483_1.JPG",
+        "chair_final/281511296098_2.JPG",
+        "fan_final/311428620520_1.JPG",
+        "chair_final/251730931991_0.JPG",
+        "coffee_maker_final/360788696739_0.JPG"
+      ]
+    },
+    {
+      "query_class_id": 13328,
+      "super_class_id": 3,
+      "query": {
+        "path": "chair_final/281511368035_0.JPG",
+        "crop": "center_square",
+        "resize": 512
+      },
+      "positives": [
+        "chair_final/281511368035_1.JPG",
+        "chair_final/281511368035_2.JPG",
+        "chair_final/281511368035_3.JPG",
+        "chair_final/281511368035_4.JPG"
+      ],
+      "hard_negatives_same_class_swap": [
+        "chair_final/311182366230_2.JPG",
+        "chair_final/330619711729_6.JPG",
+        "chair_final/330619711729_1.JPG",
+        "chair_final/330619711729_10.JPG",
+        "chair_final/330619711729_2.JPG"
+      ],
+      "distractors": [
+        "coffee_maker_final/262001928526_0.JPG",
+        "bicycle_final/400965652597_7.JPG",
+        "mug_final/291528985181_3.JPG",
+        "mug_final/261964391162_6.JPG",
+        "bicycle_final/321777143759_5.JPG",
+        "cabinet_final/281720918298_5.JPG",
+        "lamp_final/281411727677_2.JPG",
+        "coffee_maker_final/291540757560_1.JPG",
+        "fan_final/321726959282_6.JPG",
+        "lamp_final/251934709212_2.JPG"
+      ]
+    },
+    {
+      "query_class_id": 13502,
+      "super_class_id": 3,
+      "query": {
+        "path": "chair_final/311182366230_0.JPG",
+        "crop": "center_square",
+        "resize": 512
+      },
+      "positives": [
+        "chair_final/311182366230_1.JPG",
+        "chair_final/311182366230_2.JPG"
+      ],
+      "hard_negatives_same_class_swap": [
+        "chair_final/281511368035_4.JPG",
+        "chair_final/281511368035_2.JPG",
+        "chair_final/330619711729_7.JPG",
+        "chair_final/330619711729_1.JPG",
+        "chair_final/330619711729_9.JPG"
+      ],
+      "distractors": [
+        "coffee_maker_final/301711375985_1.JPG",
+        "bicycle_final/391039892702_4.JPG",
+        "coffee_maker_final/221853965719_3.JPG",
+        "coffee_maker_final/231630311076_7.JPG",
+        "kettle_final/361357206344_4.JPG",
+        "mug_final/321828060169_3.JPG",
+        "fan_final/281759742838_8.JPG",
+        "cabinet_final/301701246189_1.JPG",
+        "lamp_final/381348987727_5.JPG",
+        "coffee_maker_final/252059425064_5.JPG"
+      ]
+    },
+    {
+      "query_class_id": 13614,
+      "super_class_id": 3,
+      "query": {
+        "path": "chair_final/330619711729_0.JPG",
+        "crop": "center_square",
+        "resize": 512
+      },
+      "positives": [
+        "chair_final/330619711729_1.JPG",
+        "chair_final/330619711729_10.JPG",
+        "chair_final/330619711729_2.JPG",
+        "chair_final/330619711729_3.JPG",
+        "chair_final/330619711729_4.JPG",
+        "chair_final/330619711729_5.JPG",
+        "chair_final/330619711729_6.JPG",
+        "chair_final/330619711729_7.JPG",
+        "chair_final/330619711729_8.JPG",
+        "chair_final/330619711729_9.JPG"
+      ],
+      "hard_negatives_same_class_swap": [
+        "chair_final/311182366230_1.JPG",
+        "chair_final/371195969586_2.JPG",
+        "chair_final/281511368035_2.JPG",
+        "chair_final/281511368035_3.JPG",
+        "chair_final/371195969586_1.JPG"
+      ],
+      "distractors": [
+        "lamp_final/251802672006_0.JPG",
+        "lamp_final/271947470057_1.JPG",
+        "fan_final/281767289934_0.JPG",
+        "cabinet_final/391214137950_2.JPG",
+        "bicycle_final/261990200579_5.JPG",
+        "mug_final/252046106852_1.JPG",
+        "cabinet_final/261669031492_0.JPG",
+        "kettle_final/331626413750_6.JPG",
+        "bicycle_final/331610624835_3.JPG",
+        "mug_final/371360141703_3.JPG"
+      ]
+    },
+    {
+      "query_class_id": 13857,
+      "super_class_id": 3,
+      "query": {
+        "path": "chair_final/371195969586_0.JPG",
+        "crop": "center_square",
+        "resize": 512
+      },
+      "positives": [
+        "chair_final/371195969586_1.JPG",
+        "chair_final/371195969586_2.JPG"
+      ],
+      "hard_negatives_same_class_swap": [
+        "chair_final/330619711729_6.JPG",
+        "chair_final/330619711729_1.JPG",
+        "chair_final/330619711729_10.JPG",
+        "chair_final/281511368035_1.JPG",
+        "chair_final/330619711729_5.JPG"
+      ],
+      "distractors": [
+        "kettle_final/400878048342_7.JPG",
+        "kettle_final/252047899851_2.JPG",
+        "lamp_final/251962820773_2.JPG",
+        "cabinet_final/331615009809_1.JPG",
+        "kettle_final/281620111383_2.JPG",
+        "lamp_final/271944658455_1.JPG",
+        "lamp_final/311392037023_5.JPG",
+        "cabinet_final/261879490831_0.JPG",
+        "bicycle_final/252016191243_1.JPG",
+        "coffee_maker_final/281765936557_1.JPG"
+      ]
+    },
+    {
+      "query_class_id": 14130,
+      "super_class_id": 4,
+      "query": {
+        "path": "coffee_maker_final/252007192067_0.JPG",
+        "crop": "center_square",
+        "resize": 512
+      },
+      "positives": [
+        "coffee_maker_final/252007192067_1.JPG",
+        "coffee_maker_final/252007192067_2.JPG",
+        "coffee_maker_final/252007192067_3.JPG",
+        "coffee_maker_final/252007192067_4.JPG"
+      ],
+      "hard_negatives_same_class_swap": [
+        "coffee_maker_final/252014024615_2.JPG",
+        "coffee_maker_final/262004243277_1.JPG",
+        "coffee_maker_final/291537397877_2.JPG",
+        "coffee_maker_final/291537397877_1.JPG",
+        "coffee_maker_final/252014024615_1.JPG"
+      ],
+      "distractors": [
+        "lamp_final/331531410770_2.JPG",
+        "lamp_final/231644694774_1.JPG",
+        "mug_final/371397372914_3.JPG",
+        "lamp_final/281411727677_5.JPG",
+        "bicycle_final/301697665289_1.JPG",
+        "lamp_final/271368361146_1.JPG",
+        "mug_final/371360141703_7.JPG",
+        "lamp_final/281744849261_6.JPG",
+        "bicycle_final/331616591756_1.JPG",
+        "chair_final/251731912642_5.JPG"
+      ]
+    },
+    {
+      "query_class_id": 14131,
+      "super_class_id": 4,
+      "query": {
+        "path": "coffee_maker_final/252014024615_0.JPG",
+        "crop": "center_square",
+        "resize": 512
+      },
+      "positives": [
+        "coffee_maker_final/252014024615_1.JPG",
+        "coffee_maker_final/252014024615_2.JPG"
+      ],
+      "hard_negatives_same_class_swap": [
+        "coffee_maker_final/262004243277_2.JPG",
+        "coffee_maker_final/291537397877_1.JPG",
+        "coffee_maker_final/252007192067_1.JPG",
+        "coffee_maker_final/291537397877_2.JPG",
+        "coffee_maker_final/252007192067_2.JPG"
+      ],
+      "distractors": [
+        "mug_final/291532394071_3.JPG",
+        "mug_final/261782574761_6.JPG",
+        "mug_final/351455033710_5.JPG",
+        "bicycle_final/251952414262_4.JPG",
+        "bicycle_final/321777141467_0.JPG",
+        "mug_final/261987666488_2.JPG",
+        "kettle_final/271334992529_0.JPG",
+        "kettle_final/252054489818_8.JPG",
+        "lamp_final/381354694298_5.JPG",
+        "bicycle_final/361075890383_11.JPG"
+      ]
+    },
+    {
+      "query_class_id": 14276,
+      "super_class_id": 4,
+      "query": {
+        "path": "coffee_maker_final/262004243277_0.JPG",
+        "crop": "center_square",
+        "resize": 512
+      },
+      "positives": [
+        "coffee_maker_final/262004243277_1.JPG",
+        "coffee_maker_final/262004243277_2.JPG"
+      ],
+      "hard_negatives_same_class_swap": [
+        "coffee_maker_final/252014024615_1.JPG",
+        "coffee_maker_final/291537397877_2.JPG",
+        "coffee_maker_final/252007192067_3.JPG",
+        "coffee_maker_final/291537397877_1.JPG",
+        "coffee_maker_final/252014024615_2.JPG"
+      ],
+      "distractors": [
+        "bicycle_final/271866565085_2.JPG",
+        "lamp_final/271283738260_3.JPG",
+        "lamp_final/281720708776_9.JPG",
+        "kettle_final/261382984852_9.JPG",
+        "bicycle_final/252038341710_3.JPG",
+        "chair_final/321355410120_2.JPG",
+        "bicycle_final/271855445023_11.JPG",
+        "bicycle_final/252031361948_4.JPG",
+        "mug_final/291533508441_3.JPG",
+        "cabinet_final/281367362955_1.JPG"
+      ]
+    },
+    {
+      "query_class_id": 14504,
+      "super_class_id": 4,
+      "query": {
+        "path": "coffee_maker_final/291537397877_0.JPG",
+        "crop": "center_square",
+        "resize": 512
+      },
+      "positives": [
+        "coffee_maker_final/291537397877_1.JPG",
+        "coffee_maker_final/291537397877_2.JPG"
+      ],
+      "hard_negatives_same_class_swap": [
+        "coffee_maker_final/252007192067_4.JPG",
+        "coffee_maker_final/252007192067_1.JPG",
+        "coffee_maker_final/262004243277_1.JPG",
+        "coffee_maker_final/252007192067_2.JPG",
+        "coffee_maker_final/252007192067_3.JPG"
+      ],
+      "distractors": [
+        "fan_final/301717001235_4.JPG",
+        "chair_final/271660114366_2.JPG",
+        "cabinet_final/281704278932_1.JPG",
+        "mug_final/252019005672_1.JPG",
+        "lamp_final/261979907473_1.JPG",
+        "cabinet_final/261951865192_7.JPG",
+        "bicycle_final/281744667934_6.JPG",
+        "fan_final/281774513843_3.JPG",
+        "lamp_final/351261469168_8.JPG",
+        "cabinet_final/301688782641_0.JPG"
+      ]
+    },
+    {
+      "query_class_id": 14996,
+      "super_class_id": 5,
+      "query": {
+        "path": "fan_final/261546677897_0.JPG",
+        "crop": "center_square",
+        "resize": 512
+      },
+      "positives": [
+        "fan_final/261546677897_1.JPG"
+      ],
+      "hard_negatives_same_class_swap": [
+        "fan_final/262012505683_3.JPG",
+        "fan_final/262012505683_1.JPG",
+        "fan_final/262012505683_4.JPG",
+        "fan_final/262012505683_7.JPG",
+        "fan_final/262012505683_6.JPG"
+      ],
+      "distractors": [
+        "cabinet_final/301681881152_1.JPG",
+        "cabinet_final/391215782999_6.JPG",
+        "coffee_maker_final/262009713022_3.JPG",
+        "bicycle_final/271947121819_6.JPG",
+        "bicycle_final/321820508774_10.JPG",
+        "bicycle_final/321803088271_2.JPG",
+        "chair_final/301381026380_10.JPG",
+        "coffee_maker_final/231651862597_8.JPG",
+        "mug_final/301458899066_1.JPG",
+        "coffee_maker_final/351478804839_5.JPG"
+      ]
+    },
+    {
+      "query_class_id": 15049,
+      "super_class_id": 5,
+      "query": {
+        "path": "fan_final/262012505683_0.JPG",
+        "crop": "center_square",
+        "resize": 512
+      },
+      "positives": [
+        "fan_final/262012505683_1.JPG",
+        "fan_final/262012505683_2.JPG",
+        "fan_final/262012505683_3.JPG",
+        "fan_final/262012505683_4.JPG",
+        "fan_final/262012505683_5.JPG",
+        "fan_final/262012505683_6.JPG",
+        "fan_final/262012505683_7.JPG"
+      ],
+      "hard_negatives_same_class_swap": [
+        "fan_final/281773988830_1.JPG",
+        "fan_final/261546677897_1.JPG",
+        "fan_final/400979427861_1.JPG"
+      ],
+      "distractors": [
+        "lamp_final/301684513155_3.JPG",
+        "lamp_final/271927416846_7.JPG",
+        "kettle_final/301712702764_1.JPG",
+        "mug_final/281719638225_0.JPG",
+        "chair_final/261677603508_7.JPG",
+        "chair_final/301408539715_0.JPG",
+        "kettle_final/321711907449_3.JPG",
+        "mug_final/351417604730_5.JPG",
+        "coffee_maker_final/291405639895_2.JPG",
+        "bicycle_final/261939457232_8.JPG"
+      ]
+    },
+    {
+      "query_class_id": 15155,
+      "super_class_id": 5,
+      "query": {
+        "path": "fan_final/281773988830_0.JPG",
+        "crop": "center_square",
+        "resize": 512
+      },
+      "positives": [
+        "fan_final/281773988830_1.JPG"
+      ],
+      "hard_negatives_same_class_swap": [
+        "fan_final/262012505683_1.JPG",
+        "fan_final/262012505683_7.JPG",
+        "fan_final/262012505683_6.JPG",
+        "fan_final/262012505683_5.JPG",
+        "fan_final/262012505683_4.JPG"
+      ],
+      "distractors": [
+        "kettle_final/291539572267_2.JPG",
+        "cabinet_final/271942478198_7.JPG",
+        "kettle_final/252055199808_0.JPG",
+        "bicycle_final/311406983784_2.JPG",
+        "bicycle_final/321811579874_2.JPG",
+        "coffee_maker_final/252058546500_2.JPG",
+        "chair_final/251728934346_1.JPG",
+        "cabinet_final/381348381052_5.JPG",
+        "mug_final/331619695054_1.JPG",
+        "coffee_maker_final/281775133451_5.JPG"
+      ]
+    },
+    {
+      "query_class_id": 15444,
+      "super_class_id": 5,
+      "query": {
+        "path": "fan_final/400979427861_0.JPG",
+        "crop": "center_square",
+        "resize": 512
+      },
+      "positives": [
+        "fan_final/400979427861_1.JPG"
+      ],
+      "hard_negatives_same_class_swap": [
+        "fan_final/262012505683_4.JPG",
+        "fan_final/262012505683_5.JPG",
+        "fan_final/262012505683_3.JPG",
+        "fan_final/281773988830_1.JPG",
+        "fan_final/262012505683_1.JPG"
+      ],
+      "distractors": [
+        "cabinet_final/301678631548_7.JPG",
+        "lamp_final/331622053508_8.JPG",
+        "chair_final/371195266164_1.JPG",
+        "bicycle_final/351463735903_9.JPG",
+        "coffee_maker_final/321835203354_1.JPG",
+        "chair_final/261678088162_7.JPG",
+        "mug_final/261994013711_7.JPG",
+        "cabinet_final/251988770970_3.JPG",
+        "coffee_maker_final/321773718336_5.JPG",
+        "lamp_final/231632028130_5.JPG"
+      ]
+    },
+    {
+      "query_class_id": 15524,
+      "super_class_id": 6,
+      "query": {
+        "path": "kettle_final/251755494928_0.JPG",
+        "crop": "center_square",
+        "resize": 512
+      },
+      "positives": [
+        "kettle_final/251755494928_1.JPG",
+        "kettle_final/251755494928_2.JPG",
+        "kettle_final/251755494928_3.JPG",
+        "kettle_final/251755494928_4.JPG"
+      ],
+      "hard_negatives_same_class_swap": [
+        "kettle_final/262010954923_3.JPG",
+        "kettle_final/331629925220_1.JPG",
+        "kettle_final/251923281695_1.JPG",
+        "kettle_final/262010954923_1.JPG",
+        "kettle_final/251923281695_2.JPG"
+      ],
+      "distractors": [
+        "mug_final/371265038438_2.JPG",
+        "mug_final/261763373141_1.JPG",
+        "mug_final/252043521566_0.JPG",
+        "fan_final/262012380275_3.JPG",
+        "fan_final/281440873096_0.JPG",
+        "cabinet_final/321807793776_9.JPG",
+        "mug_final/261356082657_1.JPG",
+        "cabinet_final/301689644671_6.JPG",
+        "mug_final/271927666215_0.JPG",
+        "lamp_final/301669833651_4.JPG"
+      ]
+    },
+    {
+      "query_class_id": 15550,
+      "super_class_id": 6,
+      "query": {
+        "path": "kettle_final/251923281695_0.JPG",
+        "crop": "center_square",
+        "resize": 512
+      },
+      "positives": [
+        "kettle_final/251923281695_1.JPG",
+        "kettle_final/251923281695_2.JPG"
+      ],
+      "hard_negatives_same_class_swap": [
+        "kettle_final/262010954923_1.JPG",
+        "kettle_final/262010954923_3.JPG",
+        "kettle_final/251755494928_3.JPG",
+        "kettle_final/262010954923_2.JPG",
+        "kettle_final/251755494928_1.JPG"
+      ],
+      "distractors": [
+        "mug_final/381322569807_6.JPG",
+        "lamp_final/251933386991_2.JPG",
+        "cabinet_final/271636400033_2.JPG",
+        "cabinet_final/231633977775_0.JPG",
+        "cabinet_final/261991181680_5.JPG",
+        "chair_final/291280812743_1.JPG",
+        "chair_final/330832053370_1.JPG",
+        "bicycle_final/400965653497_2.JPG",
+        "lamp_final/261622371556_3.JPG",
+        "bicycle_final/261726688663_6.JPG"
+      ]
+    },
+    {
+      "query_class_id": 15766,
+      "super_class_id": 6,
+      "query": {
+        "path": "kettle_final/262010954923_0.JPG",
+        "crop": "center_square",
+        "resize": 512
+      },
+      "positives": [
+        "kettle_final/262010954923_1.JPG",
+        "kettle_final/262010954923_2.JPG",
+        "kettle_final/262010954923_3.JPG"
+      ],
+      "hard_negatives_same_class_swap": [
+        "kettle_final/251923281695_1.JPG",
+        "kettle_final/251755494928_1.JPG",
+        "kettle_final/251755494928_2.JPG",
+        "kettle_final/331629925220_1.JPG",
+        "kettle_final/251923281695_2.JPG"
+      ],
+      "distractors": [
+        "mug_final/261987666488_0.JPG",
+        "chair_final/321592729943_2.JPG",
+        "lamp_final/291532553736_3.JPG",
+        "cabinet_final/261981900941_1.JPG",
+        "fan_final/391189890185_0.JPG",
+        "chair_final/321599532081_0.JPG",
+        "coffee_maker_final/231656199194_6.JPG",
+        "chair_final/251733765235_2.JPG",
+        "lamp_final/311335157335_7.JPG",
+        "chair_final/281503155470_0.JPG"
+      ]
+    },
+    {
+      "query_class_id": 16196,
+      "super_class_id": 6,
+      "query": {
+        "path": "kettle_final/331629925220_0.JPG",
+        "crop": "center_square",
+        "resize": 512
+      },
+      "positives": [
+        "kettle_final/331629925220_1.JPG"
+      ],
+      "hard_negatives_same_class_swap": [
+        "kettle_final/251755494928_1.JPG",
+        "kettle_final/262010954923_2.JPG",
+        "kettle_final/262010954923_1.JPG",
+        "kettle_final/251755494928_4.JPG",
+        "kettle_final/251755494928_2.JPG"
+      ],
+      "distractors": [
+        "mug_final/301372207212_1.JPG",
+        "lamp_final/361358510350_1.JPG",
+        "chair_final/291306360921_4.JPG",
+        "cabinet_final/310920049574_3.JPG",
+        "mug_final/271902842443_1.JPG",
+        "lamp_final/271631837242_1.JPG",
+        "coffee_maker_final/231581744774_4.JPG",
+        "chair_final/301405478462_8.JPG",
+        "bicycle_final/321820259682_3.JPG",
+        "chair_final/321574691437_1.JPG"
+      ]
+    },
+    {
+      "query_class_id": 16604,
+      "super_class_id": 7,
+      "query": {
+        "path": "lamp_final/261943624301_0.JPG",
+        "crop": "center_square",
+        "resize": 512
+      },
+      "positives": [
+        "lamp_final/261943624301_1.JPG",
+        "lamp_final/261943624301_2.JPG",
+        "lamp_final/261943624301_3.JPG",
+        "lamp_final/261943624301_4.JPG",
+        "lamp_final/261943624301_5.JPG"
+      ],
+      "hard_negatives_same_class_swap": [
+        "lamp_final/321706896038_3.JPG",
+        "lamp_final/301706120585_3.JPG",
+        "lamp_final/301706120585_2.JPG",
+        "lamp_final/321706896038_1.JPG",
+        "lamp_final/301706120585_4.JPG"
+      ],
+      "distractors": [
+        "kettle_final/251880914069_6.JPG",
+        "fan_final/360999105299_2.JPG",
+        "mug_final/380383839510_2.JPG",
+        "cabinet_final/390955545371_5.JPG",
+        "cabinet_final/281758930434_4.JPG",
+        "mug_final/281662904873_3.JPG",
+        "cabinet_final/381335054244_0.JPG",
+        "kettle_final/281673444006_4.JPG",
+        "kettle_final/321816073410_1.JPG",
+        "mug_final/321416267091_3.JPG"
+      ]
+    },
+    {
+      "query_class_id": 17074,
+      "super_class_id": 7,
+      "query": {
+        "path": "lamp_final/301706120585_0.JPG",
+        "crop": "center_square",
+        "resize": 512
+      },
+      "positives": [
+        "lamp_final/301706120585_1.JPG",
+        "lamp_final/301706120585_2.JPG",
+        "lamp_final/301706120585_3.JPG",
+        "lamp_final/301706120585_4.JPG",
+        "lamp_final/301706120585_5.JPG",
+        "lamp_final/301706120585_6.JPG"
+      ],
+      "hard_negatives_same_class_swap": [
+        "lamp_final/321706896038_2.JPG",
+        "lamp_final/261943624301_5.JPG",
+        "lamp_final/321706896038_1.JPG",
+        "lamp_final/261943624301_3.JPG",
+        "lamp_final/321706896038_3.JPG"
+      ],
+      "distractors": [
+        "chair_final/291306384624_0.JPG",
+        "mug_final/361358673511_4.JPG",
+        "chair_final/321597180681_1.JPG",
+        "bicycle_final/261971278685_3.JPG",
+        "fan_final/271944787438_2.JPG",
+        "coffee_maker_final/371343012283_0.JPG",
+        "coffee_maker_final/381364278781_4.JPG",
+        "bicycle_final/311402588346_5.JPG",
+        "mug_final/321812827462_2.JPG",
+        "cabinet_final/381328201682_5.JPG"
+      ]
+    },
+    {
+      "query_class_id": 17122,
+      "super_class_id": 7,
+      "query": {
+        "path": "lamp_final/321706896038_0.JPG",
+        "crop": "center_square",
+        "resize": 512
+      },
+      "positives": [
+        "lamp_final/321706896038_1.JPG",
+        "lamp_final/321706896038_2.JPG",
+        "lamp_final/321706896038_3.JPG"
+      ],
+      "hard_negatives_same_class_swap": [
+        "lamp_final/301706120585_5.JPG",
+        "lamp_final/261943624301_3.JPG",
+        "lamp_final/301706120585_3.JPG",
+        "lamp_final/371362506240_1.JPG",
+        "lamp_final/261943624301_5.JPG"
+      ],
+      "distractors": [
+        "mug_final/261981904884_5.JPG",
+        "cabinet_final/231638481248_0.JPG",
+        "cabinet_final/261991181680_4.JPG",
+        "mug_final/301708352746_5.JPG",
+        "bicycle_final/321777143759_8.JPG",
+        "chair_final/331388186857_8.JPG",
+        "cabinet_final/331603897620_4.JPG",
+        "bicycle_final/321803088271_0.JPG",
+        "coffee_maker_final/311413236908_10.JPG",
+        "bicycle_final/271920736686_0.JPG"
+      ]
+    },
+    {
+      "query_class_id": 17364,
+      "super_class_id": 7,
+      "query": {
+        "path": "lamp_final/371362506240_0.JPG",
+        "crop": "center_square",
+        "resize": 512
+      },
+      "positives": [
+        "lamp_final/371362506240_1.JPG"
+      ],
+      "hard_negatives_same_class_swap": [
+        "lamp_final/321706896038_2.JPG",
+        "lamp_final/261943624301_2.JPG",
+        "lamp_final/301706120585_6.JPG",
+        "lamp_final/301706120585_3.JPG",
+        "lamp_final/261943624301_5.JPG"
+      ],
+      "distractors": [
+        "mug_final/252051226128_1.JPG",
+        "kettle_final/231567219395_1.JPG",
+        "mug_final/291533321801_2.JPG",
+        "kettle_final/252043055630_4.JPG",
+        "mug_final/321828066053_3.JPG",
+        "mug_final/291516415127_2.JPG",
+        "bicycle_final/301702885613_1.JPG",
+        "cabinet_final/271904110908_1.JPG",
+        "mug_final/310873626218_2.JPG",
+        "cabinet_final/252046389205_2.JPG"
+      ]
+    },
+    {
+      "query_class_id": 18153,
+      "super_class_id": 8,
+      "query": {
+        "path": "mug_final/291495446348_0.JPG",
+        "crop": "center_square",
+        "resize": 512
+      },
+      "positives": [
+        "mug_final/291495446348_1.JPG",
+        "mug_final/291495446348_2.JPG",
+        "mug_final/291495446348_3.JPG"
+      ],
+      "hard_negatives_same_class_swap": [
+        "mug_final/400972162094_3.JPG",
+        "mug_final/321616279498_7.JPG",
+        "mug_final/321616279498_4.JPG",
+        "mug_final/321616279498_5.JPG",
+        "mug_final/391011663037_2.JPG"
+      ],
+      "distractors": [
+        "kettle_final/301712216951_2.JPG",
+        "lamp_final/271935691021_2.JPG",
+        "kettle_final/261692464405_1.JPG",
+        "chair_final/351234927034_0.JPG",
+        "bicycle_final/281593617476_6.JPG",
+        "bicycle_final/251976734761_3.JPG",
+        "chair_final/271659112917_4.JPG",
+        "coffee_maker_final/321751091887_4.JPG",
+        "lamp_final/301701752597_6.JPG",
+        "coffee_maker_final/221856211895_4.JPG"
+      ]
+    },
+    {
+      "query_class_id": 18395,
+      "super_class_id": 8,
+      "query": {
+        "path": "mug_final/321616279498_0.JPG",
+        "crop": "center_square",
+        "resize": 512
+      },
+      "positives": [
+        "mug_final/321616279498_1.JPG",
+        "mug_final/321616279498_2.JPG",
+        "mug_final/321616279498_3.JPG",
+        "mug_final/321616279498_4.JPG",
+        "mug_final/321616279498_5.JPG",
+        "mug_final/321616279498_6.JPG",
+        "mug_final/321616279498_7.JPG"
+      ],
+      "hard_negatives_same_class_swap": [
+        "mug_final/400972162094_1.JPG",
+        "mug_final/291495446348_2.JPG",
+        "mug_final/400972162094_3.JPG",
+        "mug_final/400972162094_2.JPG",
+        "mug_final/291495446348_3.JPG"
+      ],
+      "distractors": [
+        "coffee_maker_final/321777030778_1.JPG",
+        "kettle_final/281771489660_4.JPG",
+        "kettle_final/252055238078_3.JPG",
+        "kettle_final/252054289017_0.JPG",
+        "bicycle_final/400967143545_1.JPG",
+        "chair_final/251728837098_0.JPG",
+        "cabinet_final/321825921165_9.JPG",
+        "chair_final/371192859309_2.JPG",
+        "coffee_maker_final/281762002018_1.JPG",
+        "fan_final/261948428110_8.JPG"
+      ]
+    },
+    {
+      "query_class_id": 18757,
+      "super_class_id": 8,
+      "query": {
+        "path": "mug_final/391011663037_0.JPG",
+        "crop": "center_square",
+        "resize": 512
+      },
+      "positives": [
+        "mug_final/391011663037_1.JPG",
+        "mug_final/391011663037_2.JPG"
+      ],
+      "hard_negatives_same_class_swap": [
+        "mug_final/321616279498_1.JPG",
+        "mug_final/400972162094_5.JPG",
+        "mug_final/291495446348_1.JPG",
+        "mug_final/321616279498_7.JPG",
+        "mug_final/321616279498_3.JPG"
+      ],
+      "distractors": [
+        "lamp_final/281758916574_3.JPG",
+        "cabinet_final/261965974958_5.JPG",
+        "cabinet_final/391006085648_0.JPG",
+        "fan_final/311356939622_1.JPG",
+        "kettle_final/291344781186_2.JPG",
+        "bicycle_final/311400315021_2.JPG",
+        "lamp_final/261931552244_1.JPG",
+        "kettle_final/252061536182_3.JPG",
+        "lamp_final/252046261065_0.JPG",
+        "bicycle_final/331617201426_0.JPG"
+      ]
+    },
+    {
+      "query_class_id": 18817,
+      "super_class_id": 8,
+      "query": {
+        "path": "mug_final/400972162094_0.JPG",
+        "crop": "center_square",
+        "resize": 512
+      },
+      "positives": [
+        "mug_final/400972162094_1.JPG",
+        "mug_final/400972162094_2.JPG",
+        "mug_final/400972162094_3.JPG",
+        "mug_final/400972162094_4.JPG",
+        "mug_final/400972162094_5.JPG"
+      ],
+      "hard_negatives_same_class_swap": [
+        "mug_final/321616279498_2.JPG",
+        "mug_final/291495446348_1.JPG",
+        "mug_final/321616279498_3.JPG",
+        "mug_final/321616279498_1.JPG",
+        "mug_final/291495446348_2.JPG"
+      ],
+      "distractors": [
+        "cabinet_final/331616222117_5.JPG",
+        "coffee_maker_final/391228713850_0.JPG",
+        "cabinet_final/281762080906_1.JPG",
+        "fan_final/281775265597_2.JPG",
+        "chair_final/281508824080_3.JPG",
+        "kettle_final/252051324218_2.JPG",
+        "lamp_final/281748017511_2.JPG",
+        "cabinet_final/291529615008_10.JPG",
+        "bicycle_final/400843497569_4.JPG",
+        "lamp_final/261964542291_1.JPG"
+      ]
+    }
+  ]
+}

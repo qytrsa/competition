@@ -1,0 +1,409 @@
+{
+  "meta": {
+    "note": "挖空难负第一版（白底阈值抠图）；评测时按 synth_file 读取并入 gallery",
+    "n_generated": 57,
+    "n_skipped": 0,
+    "seed": 0
+  },
+  "records": [
+    {
+      "source_path": "bicycle_final/252039743931_5.JPG",
+      "synth_file": "E:\\LPCVC\\data\\splits\\synth_preview\\252039743931_5_dug.jpg",
+      "query_class_id": 11360,
+      "mask_ratio": 0.9473,
+      "thresh": 235
+    },
+    {
+      "source_path": "bicycle_final/252039743931_9.JPG",
+      "synth_file": "E:\\LPCVC\\data\\splits\\synth_preview\\252039743931_9_dug.jpg",
+      "query_class_id": 11360,
+      "mask_ratio": 0.9548,
+      "thresh": 235
+    },
+    {
+      "source_path": "bicycle_final/291366427665_1.JPG",
+      "synth_file": "E:\\LPCVC\\data\\splits\\synth_preview\\291366427665_1_dug.jpg",
+      "query_class_id": 11584,
+      "mask_ratio": 0.1493,
+      "thresh": 235
+    },
+    {
+      "source_path": "bicycle_final/291366427665_2.JPG",
+      "synth_file": "E:\\LPCVC\\data\\splits\\synth_preview\\291366427665_2_dug.jpg",
+      "query_class_id": 11584,
+      "mask_ratio": 0.4016,
+      "thresh": 235
+    },
+    {
+      "source_path": "bicycle_final/321809406702_7.JPG",
+      "synth_file": "E:\\LPCVC\\data\\splits\\synth_preview\\321809406702_7_dug.jpg",
+      "query_class_id": 11713,
+      "mask_ratio": 0.9726,
+      "thresh": 235
+    },
+    {
+      "source_path": "bicycle_final/321809406702_6.JPG",
+      "synth_file": "E:\\LPCVC\\data\\splits\\synth_preview\\321809406702_6_dug.jpg",
+      "query_class_id": 11713,
+      "mask_ratio": 0.9604,
+      "thresh": 235
+    },
+    {
+      "source_path": "bicycle_final/331600393314_4.JPG",
+      "synth_file": "E:\\LPCVC\\data\\splits\\synth_preview\\331600393314_4_dug.jpg",
+      "query_class_id": 11749,
+      "mask_ratio": 0.6109,
+      "thresh": 235
+    },
+    {
+      "source_path": "bicycle_final/331600393314_3.JPG",
+      "synth_file": "E:\\LPCVC\\data\\splits\\synth_preview\\331600393314_3_dug.jpg",
+      "query_class_id": 11749,
+      "mask_ratio": 0.6123,
+      "thresh": 235
+    },
+    {
+      "source_path": "cabinet_final/281676090725_8.JPG",
+      "synth_file": "E:\\LPCVC\\data\\splits\\synth_preview\\281676090725_8_dug.jpg",
+      "query_class_id": 12307,
+      "mask_ratio": 0.9576,
+      "thresh": 235
+    },
+    {
+      "source_path": "cabinet_final/281676090725_3.JPG",
+      "synth_file": "E:\\LPCVC\\data\\splits\\synth_preview\\281676090725_3_dug.jpg",
+      "query_class_id": 12307,
+      "mask_ratio": 0.9097,
+      "thresh": 235
+    },
+    {
+      "source_path": "cabinet_final/291454083290_1.JPG",
+      "synth_file": "E:\\LPCVC\\data\\splits\\synth_preview\\291454083290_1_dug.jpg",
+      "query_class_id": 12390,
+      "mask_ratio": 0.9741,
+      "thresh": 235
+    },
+    {
+      "source_path": "cabinet_final/291528419896_7.JPG",
+      "synth_file": "E:\\LPCVC\\data\\splits\\synth_preview\\291528419896_7_dug.jpg",
+      "query_class_id": 12416,
+      "mask_ratio": 0.864,
+      "thresh": 235
+    },
+    {
+      "source_path": "cabinet_final/291528419896_11.JPG",
+      "synth_file": "E:\\LPCVC\\data\\splits\\synth_preview\\291528419896_11_dug.jpg",
+      "query_class_id": 12416,
+      "mask_ratio": 0.9483,
+      "thresh": 235
+    },
+    {
+      "source_path": "cabinet_final/391187784530_1.JPG",
+      "synth_file": "E:\\LPCVC\\data\\splits\\synth_preview\\391187784530_1_dug.jpg",
+      "query_class_id": 12833,
+      "mask_ratio": 0.8618,
+      "thresh": 235
+    },
+    {
+      "source_path": "chair_final/281511368035_2.JPG",
+      "synth_file": "E:\\LPCVC\\data\\splits\\synth_preview\\281511368035_2_dug.jpg",
+      "query_class_id": 13328,
+      "mask_ratio": 0.9749,
+      "thresh": 235
+    },
+    {
+      "source_path": "chair_final/281511368035_1.JPG",
+      "synth_file": "E:\\LPCVC\\data\\splits\\synth_preview\\281511368035_1_dug.jpg",
+      "query_class_id": 13328,
+      "mask_ratio": 0.2598,
+      "thresh": 235
+    },
+    {
+      "source_path": "chair_final/311182366230_2.JPG",
+      "synth_file": "E:\\LPCVC\\data\\splits\\synth_preview\\311182366230_2_dug.jpg",
+      "query_class_id": 13502,
+      "mask_ratio": 0.2649,
+      "thresh": 235
+    },
+    {
+      "source_path": "chair_final/311182366230_1.JPG",
+      "synth_file": "E:\\LPCVC\\data\\splits\\synth_preview\\311182366230_1_dug.jpg",
+      "query_class_id": 13502,
+      "mask_ratio": 0.1876,
+      "thresh": 235
+    },
+    {
+      "source_path": "chair_final/330619711729_4.JPG",
+      "synth_file": "E:\\LPCVC\\data\\splits\\synth_preview\\330619711729_4_dug.jpg",
+      "query_class_id": 13614,
+      "mask_ratio": 0.9721,
+      "thresh": 235
+    },
+    {
+      "source_path": "chair_final/330619711729_10.JPG",
+      "synth_file": "E:\\LPCVC\\data\\splits\\synth_preview\\330619711729_10_dug.jpg",
+      "query_class_id": 13614,
+      "mask_ratio": 0.9648,
+      "thresh": 235
+    },
+    {
+      "source_path": "chair_final/371195969586_1.JPG",
+      "synth_file": "E:\\LPCVC\\data\\splits\\synth_preview\\371195969586_1_dug.jpg",
+      "query_class_id": 13857,
+      "mask_ratio": 0.1735,
+      "thresh": 235
+    },
+    {
+      "source_path": "chair_final/371195969586_2.JPG",
+      "synth_file": "E:\\LPCVC\\data\\splits\\synth_preview\\371195969586_2_dug.jpg",
+      "query_class_id": 13857,
+      "mask_ratio": 0.2208,
+      "thresh": 235
+    },
+    {
+      "source_path": "coffee_maker_final/252007192067_4.JPG",
+      "synth_file": "E:\\LPCVC\\data\\splits\\synth_preview\\252007192067_4_dug.jpg",
+      "query_class_id": 14130,
+      "mask_ratio": 0.9997,
+      "thresh": 235
+    },
+    {
+      "source_path": "coffee_maker_final/252007192067_3.JPG",
+      "synth_file": "E:\\LPCVC\\data\\splits\\synth_preview\\252007192067_3_dug.jpg",
+      "query_class_id": 14130,
+      "mask_ratio": 0.9998,
+      "thresh": 235
+    },
+    {
+      "source_path": "coffee_maker_final/252014024615_1.JPG",
+      "synth_file": "E:\\LPCVC\\data\\splits\\synth_preview\\252014024615_1_dug.jpg",
+      "query_class_id": 14131,
+      "mask_ratio": 0.9917,
+      "thresh": 235
+    },
+    {
+      "source_path": "coffee_maker_final/252014024615_2.JPG",
+      "synth_file": "E:\\LPCVC\\data\\splits\\synth_preview\\252014024615_2_dug.jpg",
+      "query_class_id": 14131,
+      "mask_ratio": 0.4348,
+      "thresh": 235
+    },
+    {
+      "source_path": "coffee_maker_final/262004243277_2.JPG",
+      "synth_file": "E:\\LPCVC\\data\\splits\\synth_preview\\262004243277_2_dug.jpg",
+      "query_class_id": 14276,
+      "mask_ratio": 0.9999,
+      "thresh": 235
+    },
+    {
+      "source_path": "coffee_maker_final/262004243277_1.JPG",
+      "synth_file": "E:\\LPCVC\\data\\splits\\synth_preview\\262004243277_1_dug.jpg",
+      "query_class_id": 14276,
+      "mask_ratio": 1.0,
+      "thresh": 235
+    },
+    {
+      "source_path": "coffee_maker_final/291537397877_1.JPG",
+      "synth_file": "E:\\LPCVC\\data\\splits\\synth_preview\\291537397877_1_dug.jpg",
+      "query_class_id": 14504,
+      "mask_ratio": 0.6211,
+      "thresh": 235
+    },
+    {
+      "source_path": "coffee_maker_final/291537397877_2.JPG",
+      "synth_file": "E:\\LPCVC\\data\\splits\\synth_preview\\291537397877_2_dug.jpg",
+      "query_class_id": 14504,
+      "mask_ratio": 0.9011,
+      "thresh": 235
+    },
+    {
+      "source_path": "fan_final/261546677897_1.JPG",
+      "synth_file": "E:\\LPCVC\\data\\splits\\synth_preview\\261546677897_1_dug.jpg",
+      "query_class_id": 14996,
+      "mask_ratio": 0.9988,
+      "thresh": 235
+    },
+    {
+      "source_path": "fan_final/262012505683_7.JPG",
+      "synth_file": "E:\\LPCVC\\data\\splits\\synth_preview\\262012505683_7_dug.jpg",
+      "query_class_id": 15049,
+      "mask_ratio": 0.99,
+      "thresh": 235
+    },
+    {
+      "source_path": "fan_final/262012505683_5.JPG",
+      "synth_file": "E:\\LPCVC\\data\\splits\\synth_preview\\262012505683_5_dug.jpg",
+      "query_class_id": 15049,
+      "mask_ratio": 0.9985,
+      "thresh": 235
+    },
+    {
+      "source_path": "fan_final/281773988830_1.JPG",
+      "synth_file": "E:\\LPCVC\\data\\splits\\synth_preview\\281773988830_1_dug.jpg",
+      "query_class_id": 15155,
+      "mask_ratio": 0.415,
+      "thresh": 235
+    },
+    {
+      "source_path": "fan_final/400979427861_1.JPG",
+      "synth_file": "E:\\LPCVC\\data\\splits\\synth_preview\\400979427861_1_dug.jpg",
+      "query_class_id": 15444,
+      "mask_ratio": 0.6733,
+      "thresh": 235
+    },
+    {
+      "source_path": "kettle_final/251755494928_1.JPG",
+      "synth_file": "E:\\LPCVC\\data\\splits\\synth_preview\\251755494928_1_dug.jpg",
+      "query_class_id": 15524,
+      "mask_ratio": 0.9578,
+      "thresh": 235
+    },
+    {
+      "source_path": "kettle_final/251755494928_4.JPG",
+      "synth_file": "E:\\LPCVC\\data\\splits\\synth_preview\\251755494928_4_dug.jpg",
+      "query_class_id": 15524,
+      "mask_ratio": 0.9626,
+      "thresh": 235
+    },
+    {
+      "source_path": "kettle_final/251923281695_2.JPG",
+      "synth_file": "E:\\LPCVC\\data\\splits\\synth_preview\\251923281695_2_dug.jpg",
+      "query_class_id": 15550,
+      "mask_ratio": 0.9946,
+      "thresh": 235
+    },
+    {
+      "source_path": "kettle_final/251923281695_1.JPG",
+      "synth_file": "E:\\LPCVC\\data\\splits\\synth_preview\\251923281695_1_dug.jpg",
+      "query_class_id": 15550,
+      "mask_ratio": 0.992,
+      "thresh": 235
+    },
+    {
+      "source_path": "kettle_final/262010954923_3.JPG",
+      "synth_file": "E:\\LPCVC\\data\\splits\\synth_preview\\262010954923_3_dug.jpg",
+      "query_class_id": 15766,
+      "mask_ratio": 0.9889,
+      "thresh": 235
+    },
+    {
+      "source_path": "kettle_final/262010954923_2.JPG",
+      "synth_file": "E:\\LPCVC\\data\\splits\\synth_preview\\262010954923_2_dug.jpg",
+      "query_class_id": 15766,
+      "mask_ratio": 0.9876,
+      "thresh": 235
+    },
+    {
+      "source_path": "kettle_final/331629925220_1.JPG",
+      "synth_file": "E:\\LPCVC\\data\\splits\\synth_preview\\331629925220_1_dug.jpg",
+      "query_class_id": 16196,
+      "mask_ratio": 0.5493,
+      "thresh": 235
+    },
+    {
+      "source_path": "lamp_final/261943624301_2.JPG",
+      "synth_file": "E:\\LPCVC\\data\\splits\\synth_preview\\261943624301_2_dug.jpg",
+      "query_class_id": 16604,
+      "mask_ratio": 0.8499,
+      "thresh": 235
+    },
+    {
+      "source_path": "lamp_final/261943624301_3.JPG",
+      "synth_file": "E:\\LPCVC\\data\\splits\\synth_preview\\261943624301_3_dug.jpg",
+      "query_class_id": 16604,
+      "mask_ratio": 0.7505,
+      "thresh": 235
+    },
+    {
+      "source_path": "lamp_final/301706120585_6.JPG",
+      "synth_file": "E:\\LPCVC\\data\\splits\\synth_preview\\301706120585_6_dug.jpg",
+      "query_class_id": 17074,
+      "mask_ratio": 0.8765,
+      "thresh": 235
+    },
+    {
+      "source_path": "lamp_final/301706120585_1.JPG",
+      "synth_file": "E:\\LPCVC\\data\\splits\\synth_preview\\301706120585_1_dug.jpg",
+      "query_class_id": 17074,
+      "mask_ratio": 0.9781,
+      "thresh": 235
+    },
+    {
+      "source_path": "lamp_final/321706896038_1.JPG",
+      "synth_file": "E:\\LPCVC\\data\\splits\\synth_preview\\321706896038_1_dug.jpg",
+      "query_class_id": 17122,
+      "mask_ratio": 0.9387,
+      "thresh": 235
+    },
+    {
+      "source_path": "lamp_final/321706896038_3.JPG",
+      "synth_file": "E:\\LPCVC\\data\\splits\\synth_preview\\321706896038_3_dug.jpg",
+      "query_class_id": 17122,
+      "mask_ratio": 0.8997,
+      "thresh": 235
+    },
+    {
+      "source_path": "lamp_final/371362506240_1.JPG",
+      "synth_file": "E:\\LPCVC\\data\\splits\\synth_preview\\371362506240_1_dug.jpg",
+      "query_class_id": 17364,
+      "mask_ratio": 0.9884,
+      "thresh": 235
+    },
+    {
+      "source_path": "mug_final/291495446348_1.JPG",
+      "synth_file": "E:\\LPCVC\\data\\splits\\synth_preview\\291495446348_1_dug.jpg",
+      "query_class_id": 18153,
+      "mask_ratio": 0.4933,
+      "thresh": 235
+    },
+    {
+      "source_path": "mug_final/291495446348_2.JPG",
+      "synth_file": "E:\\LPCVC\\data\\splits\\synth_preview\\291495446348_2_dug.jpg",
+      "query_class_id": 18153,
+      "mask_ratio": 0.5261,
+      "thresh": 235
+    },
+    {
+      "source_path": "mug_final/321616279498_1.JPG",
+      "synth_file": "E:\\LPCVC\\data\\splits\\synth_preview\\321616279498_1_dug.jpg",
+      "query_class_id": 18395,
+      "mask_ratio": 0.3926,
+      "thresh": 235
+    },
+    {
+      "source_path": "mug_final/321616279498_7.JPG",
+      "synth_file": "E:\\LPCVC\\data\\splits\\synth_preview\\321616279498_7_dug.jpg",
+      "query_class_id": 18395,
+      "mask_ratio": 0.6671,
+      "thresh": 235
+    },
+    {
+      "source_path": "mug_final/391011663037_2.JPG",
+      "synth_file": "E:\\LPCVC\\data\\splits\\synth_preview\\391011663037_2_dug.jpg",
+      "query_class_id": 18757,
+      "mask_ratio": 0.9683,
+      "thresh": 235
+    },
+    {
+      "source_path": "mug_final/391011663037_1.JPG",
+      "synth_file": "E:\\LPCVC\\data\\splits\\synth_preview\\391011663037_1_dug.jpg",
+      "query_class_id": 18757,
+      "mask_ratio": 0.9706,
+      "thresh": 235
+    },
+    {
+      "source_path": "mug_final/400972162094_1.JPG",
+      "synth_file": "E:\\LPCVC\\data\\splits\\synth_preview\\400972162094_1_dug.jpg",
+      "query_class_id": 18817,
+      "mask_ratio": 0.9879,
+      "thresh": 235
+    },
+    {
+      "source_path": "mug_final/400972162094_3.JPG",
+      "synth_file": "E:\\LPCVC\\data\\splits\\synth_preview\\400972162094_3_dug.jpg",
+      "query_class_id": 18817,
+      "mask_ratio": 0.9994,
+      "thresh": 235
+    }
+  ]
+}

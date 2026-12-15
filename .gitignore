@@ -1,0 +1,10 @@
+# 原始图像不入库，只保留划分索引与预处理脚本
+data/raw/
+*.zip
+runs/*/exports/
+__pycache__/
+.ipynb_checkpoints/
+
+# 内部文档与工作区记忆不入公共仓库
+*.docx
+.workbuddy-ai/
