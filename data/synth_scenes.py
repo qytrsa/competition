@@ -225,7 +225,8 @@ def main():
                     if not swap_candidates:
                         skipped["fg"] += 1
                         continue
-                    swap_obj = fg_cache[rng.choice(swap_candidates)]  # 同大类另一实例
+                    swap_class_id = rng.choice(swap_candidates)  # 同大类另一实例
+                    swap_obj = fg_cache[swap_class_id]
                     neg_swap, _ = composite(bg.copy(), swap_obj[0], rng, area)
                 except ValueError:
                     skipped["io"] += 1
@@ -243,6 +244,7 @@ def main():
                     "id": stem,
                     "super_class_id": sid,
                     "query_class_id": cid,
+                    "swap_class_id": swap_class_id,
                     "query": f"splits/synth_scenes/{stem}_query.jpg",
                     "positive": f"splits/synth_scenes/{stem}_pos.jpg",
                     "hard_neg_empty_scene": f"splits/synth_scenes/{stem}_empty.jpg",

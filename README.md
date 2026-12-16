@@ -1,0 +1,36 @@
+# LPCVC 2027 · Track 1 物体检索
+
+[阶段 0 复核与时延表](reports/stage0.md) · [协作接口](INTERFACE.md) · [赛题页](https://lpcv.ai/2027LPCVC/tracks/track1/)
+
+## 本地复现
+
+从仓库根目录运行。评测只需要 NumPy 和 Pillow。完整导出环境的直接依赖见 [requirements.lock](requirements.lock)，实测使用 Windows、Python 3.13.15 和 CPU 版 PyTorch。版本表不包含传递依赖，未验证最低版本。
+
+~~~sh
+python -m pip install numpy pillow
+python eval/test_swap_labeling.py
+python eval/test_stage0.py
+python eval/recall_swapaware.py --check
+python eval/recall.py --set whitebg --mode oracle
+python eval/recall.py --set scenes --mode pixel
+~~~
+
+## 双编码器
+
+首次使用 CLIP 需要下载公开权重。默认只在本地执行。每次输出使用新的 run 名，避免覆盖历史记录。
+
+~~~sh
+python -m pip install -r requirements.lock
+python hub/e0_smoke.py --name e00_local_s0
+python hub/e1_clip_encoders.py --name e01_native_s0
+python hub/e1_clip_encoders.py --internal-size 224 --name e01_resize_s0
+python eval/clip_zeroshot.py --internal-size 224 --name e01_resize_synth_s0
+~~~
+
+图像外部输入为 RGB float32 [1,3,512,512]，像素除以 255。文本为 int32 [1,77]。可用 --internal-size 在两路模型内部缩放，--clip-normalize 单独启用 CLIP 标准化。--size 224 只供外部尺寸对照。
+
+只有显式加 --run 才会向 Qualcomm AI Hub 上传并请求编译、剖析，需要本人已配置 SDK。E0 的 --share 会向赛方共享编译任务，日常测试请勿启用。原始模型、特征和 runs 留在本地。已有 profile 可运行以下命令复核。
+
+~~~sh
+python hub/report_bottleneck.py "runs/e01_native_s0/exports/*_profile.json" --top 5 --no-write
+~~~

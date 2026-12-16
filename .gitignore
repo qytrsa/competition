@@ -8,3 +8,7 @@ __pycache__/
 # 内部文档与工作区记忆不入公共仓库
 *.docx
 .workbuddy-ai/
+/runs/*
+!/runs/.gitkeep
+*.onnx
+*.npz

@@ -9,7 +9,9 @@ eval/recall.py — 检索指标复算与数据管道基线测试
 三种嵌入模式做管道自检：
   random  随机向量。期望 Recall@K ≈ K/|G|（口径正确的粗检）
   oracle  同实例所有图共享一个随机向量。若评测代码正确，
-          Recall@1 必为 1.0、|P|<=10 时 Recall@10 必为 1.0 —— 决定性校验
+          mAP 必为 1.0；Recall@K 必为 mean(min(K,|P_q|)/|P_q|)，
+          仅当每条 query 只有 1 个正样本时 Recall@1 才等于 1.0
+          —— 多正样本下 mAP=1.0 是决定性校验，Recall@1=1.0 不成立
   pixel   朴素均值 RGB（8x8 下采样）真实图像基线，观察背景偏差
 
 用法：
@@ -33,11 +35,27 @@ SEED = 0
 
 # ---------- 指标（附录 B 原样实现） ----------
 
-def recall_at_k(q_emb, g_emb, q2pos, ks=KS):
+def _rank(q_emb, g_emb, q2pos):
+    if (q_emb.ndim != 2 or g_emb.ndim != 2 or q_emb.shape[1] != g_emb.shape[1]
+            or not len(q_emb) or len(q2pos) != len(q_emb)):
+        raise ValueError("invalid feature dimensions or query count")
+    for row in q2pos:
+        if (not len(row) or len(set(row)) != len(row)
+                or min(row) < 0 or max(row) >= len(g_emb)):
+            raise ValueError("invalid positive indices")
+    for x in (q_emb, g_emb):
+        norms = np.linalg.norm(x, axis=1)
+        if not np.isfinite(norms).all() or np.any(norms == 0):
+            raise ValueError("cosine similarity needs finite nonzero embeddings")
     q = q_emb / np.linalg.norm(q_emb, axis=1, keepdims=True)
     g = g_emb / np.linalg.norm(g_emb, axis=1, keepdims=True)
     sim = q @ g.T
     order = np.argsort(-sim, axis=1)
+    return order
+
+
+def recall_at_k(q_emb, g_emb, q2pos, ks=KS):
+    order = _rank(q_emb, g_emb, q2pos)
     out = {}
     for k in ks:
         hit = [len(set(order[i, :k]) & set(q2pos[i])) / len(q2pos[i])
@@ -47,10 +65,7 @@ def recall_at_k(q_emb, g_emb, q2pos, ks=KS):
 
 
 def map_at_all(q_emb, g_emb, q2pos):
-    q = q_emb / np.linalg.norm(q_emb, axis=1, keepdims=True)
-    g = g_emb / np.linalg.norm(g_emb, axis=1, keepdims=True)
-    sim = q @ g.T
-    order = np.argsort(-sim, axis=1)
+    order = _rank(q_emb, g_emb, q2pos)
     aps = []
     for i, pos in enumerate(q2pos):
         pos = set(pos)
@@ -72,29 +87,17 @@ def load_whitebg():
 
 
 def load_scenes():
-    """
-    合成场景集聚合：gallery = 全部 pos + empty + swap（288 张）。
-    每条 record 是一条 query（同实例共 3 个场景），
-    正样本 = 该实例在所有场景中的 pos 图。
-    """
-    d = json.loads((DATA / "splits" / "scenes_val_index.json").read_text(encoding="utf-8"))
-    recs = d["records"]
-    gallery, gid_of = [], {}
+    """Load scene labels with strict swap validation and explicit legacy warnings."""
+    import warnings
+    from recall_swapaware import build
+    recs = json.loads((DATA / "splits" / "scenes_val_index.json").read_text(encoding="utf-8"))["records"]
+    labels = build(recs)
+    for issue in labels["issues"]:
+        warnings.warn(issue, stacklevel=2)
     by_inst = {}
     for r in recs:
-        for key in ("positive", "hard_neg_empty_scene", "hard_neg_same_class_swap"):
-            p = r[key]
-            if p not in gid_of:
-                gid_of[p] = len(gallery)
-                gallery.append(p)
         by_inst.setdefault(r["query_class_id"], []).append(r)
-
-    queries, q2pos = [], []
-    for r in recs:
-        queries.append(r["query"])
-        q2pos.append(sorted(gid_of[rr["positive"]]
-                            for rr in by_inst[r["query_class_id"]]))
-    return gallery, q2pos, queries, by_inst
+    return labels["gallery"], labels["q2pos"], [r["query"] for r in recs], by_inst
 
 
 def load_index(set_name):
@@ -140,7 +143,7 @@ def make_embeddings(set_name, mode, gallery, q2pos, queries, by_inst):
                 inst_of_q[qi] = r["query_class_id"]
                 inst_of_g[g_idx[r["positive"]]] = r["query_class_id"]
                 inst_of_g[g_idx[r["hard_neg_empty_scene"]]] = f"empty_{r['id']}"
-                inst_of_g[g_idx[r["hard_neg_same_class_swap"]]] = f"swap_{r['id']}"
+                inst_of_g[g_idx[r["hard_neg_same_class_swap"]]] = r.get("swap_class_id", f"swap_{r['id']}")
 
         # 未归入任何实例的 gallery 图（干扰图等）各给独立标签，保证不与正样本冲突
         for i in range(n_g):
@@ -200,7 +203,8 @@ def main():
         ok = abs(m - 1.0) < 1e-9 and all(abs(r[k] - exp[k]) < 1e-6 for k in KS)
         print(f"[校验] oracle 期望 Recall@1/5/10 = "
               f"{exp[1]:.4f}/{exp[5]:.4f}/{exp[10]:.4f}, mAP=1.0 -> "
-              f"{'全部吻合 ✓ 管道正确' if ok else '不吻合 ✗ 管道有 bug'}")
+              f"{'全部吻合 ✓ 当前标签下计算吻合' if ok else '不吻合 ✗ 管道有 bug'}")
+        return 0 if ok else 1
 
 
 if __name__ == "__main__":
