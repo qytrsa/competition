@@ -1,0 +1,6 @@
+/data/
+/runs/
+/checkpoints/
+/reports/
+*.pt
+*.npy

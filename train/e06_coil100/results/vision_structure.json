@@ -1,0 +1,38 @@
+{
+  "vision_hidden": 768,
+  "layers": 12,
+  "heads": 12,
+  "head_dim": 64,
+  "mlp_intermediate": 3072,
+  "patch": 32,
+  "tokens": 50,
+  "components": {
+    "patch_embedding": 2359296,
+    "class_embedding": 768,
+    "position_embedding": 38400,
+    "pre_layrnorm": 1536,
+    "encoder_layers_total": 85054464,
+    "post_layernorm": 1536,
+    "visual_projection": 393216,
+    "text_tower_total": 63428096,
+    "whole_model": 151277313
+  },
+  "per_layer_sample": {
+    "self_attn(q,k,v,out)": 2362368,
+    "layer_norm1": 1536,
+    "mlp(fc1+fc2)": 4722432,
+    "layer_norm2": 1536,
+    "total": 7087872
+  },
+  "text": {
+    "layers": 12,
+    "hidden": 512,
+    "max_len": 77,
+    "vocab": 49408
+  },
+  "checks": {
+    "one_layer_is_1_over_12_of_encoder": 1.0,
+    "attn_share_in_layer": 0.3333,
+    "mlp_share_in_layer": 0.6663
+  }
+}

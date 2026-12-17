@@ -1,0 +1,187 @@
+[
+  {
+    "run_id": "r1_e06_clipb32_expa_s0",
+    "config": "configs/exp_a_zeroshot.json",
+    "trainable": 0,
+    "best_epoch": null,
+    "frozen_unchanged": true,
+    "validation": {
+      "recall_at_1": 0.30999999999999994,
+      "recall_at_5": 0.9066666666666666,
+      "recall_at_10": 0.9633333333333333,
+      "map": 0.8863259023141487
+    },
+    "validation_reproduced": true,
+    "test": {
+      "recall_at_1": 0.31666666666666665,
+      "recall_at_5": 0.8633333333333334,
+      "recall_at_10": 0.9066666666666667,
+      "map": 0.8509226451036461
+    },
+    "history": []
+  },
+  {
+    "run_id": "r1_e06_clipb32_expb_s0",
+    "config": "configs/exp_b_frozen_proj.json",
+    "trainable": 393216,
+    "best_epoch": 5,
+    "frozen_unchanged": true,
+    "validation": {
+      "recall_at_1": 0.3233333333333333,
+      "recall_at_5": 0.9666666666666666,
+      "recall_at_10": 0.99,
+      "map": 0.9542677687809268
+    },
+    "validation_reproduced": true,
+    "test": {
+      "recall_at_1": 0.3266666666666667,
+      "recall_at_5": 0.92,
+      "recall_at_10": 0.9633333333333334,
+      "map": 0.919204469936668
+    },
+    "history": [
+      {
+        "epoch": 1,
+        "loss": 1.5846143329844755,
+        "sec": 24.1,
+        "vram_peak_mb": 711.7,
+        "lr_proj": 9.698463103929542e-05,
+        "lr_backbone": null,
+        "val_recall_at_1": 0.31666666666666665,
+        "val_recall_at_5": 0.9533333333333333,
+        "val_recall_at_10": 0.9833333333333333,
+        "val_map": 0.9271886724386725
+      },
+      {
+        "epoch": 2,
+        "loss": 1.2771339030826794,
+        "sec": 8.6,
+        "vram_peak_mb": 711.7,
+        "lr_proj": 7.500000000000001e-05,
+        "lr_backbone": null,
+        "val_recall_at_1": 0.31999999999999995,
+        "val_recall_at_5": 0.9633333333333332,
+        "val_recall_at_10": 0.9866666666666666,
+        "val_map": 0.9467297286047287
+      },
+      {
+        "epoch": 3,
+        "loss": 1.2228463081752552,
+        "sec": 8.2,
+        "vram_peak_mb": 711.7,
+        "lr_proj": 4.131759111665349e-05,
+        "lr_backbone": null,
+        "val_recall_at_1": 0.3233333333333333,
+        "val_recall_at_5": 0.9633333333333332,
+        "val_recall_at_10": 0.9866666666666666,
+        "val_map": 0.9525101930233509
+      },
+      {
+        "epoch": 4,
+        "loss": 1.202635812408784,
+        "sec": 8.2,
+        "vram_peak_mb": 711.7,
+        "lr_proj": 1.1697777844051105e-05,
+        "lr_backbone": null,
+        "val_recall_at_1": 0.3233333333333333,
+        "val_recall_at_5": 0.9666666666666666,
+        "val_recall_at_10": 0.99,
+        "val_map": 0.9542261021142601
+      },
+      {
+        "epoch": 5,
+        "loss": 1.188532021115808,
+        "sec": 8.5,
+        "vram_peak_mb": 711.7,
+        "lr_proj": 0.0,
+        "lr_backbone": null,
+        "val_recall_at_1": 0.3233333333333333,
+        "val_recall_at_5": 0.9666666666666666,
+        "val_recall_at_10": 0.99,
+        "val_map": 0.9542677687809268
+      }
+    ]
+  },
+  {
+    "run_id": "r1_e06_clipb32_expc_s0",
+    "config": "configs/exp_c_unfreeze_last.json",
+    "trainable": 7481088,
+    "best_epoch": 2,
+    "frozen_unchanged": true,
+    "validation": {
+      "recall_at_1": 0.3233333333333333,
+      "recall_at_5": 0.9733333333333333,
+      "recall_at_10": 0.9933333333333333,
+      "map": 0.9692539682539683
+    },
+    "validation_reproduced": true,
+    "test": {
+      "recall_at_1": 0.33000000000000007,
+      "recall_at_5": 0.9333333333333332,
+      "recall_at_10": 0.9866666666666666,
+      "map": 0.9394485236985237
+    },
+    "history": [
+      {
+        "epoch": 1,
+        "loss": 1.4768963684053982,
+        "sec": 25.0,
+        "vram_peak_mb": 870.0,
+        "lr_proj": 9.698463103929542e-05,
+        "lr_backbone": 9.698463103929542e-06,
+        "val_recall_at_1": 0.3233333333333333,
+        "val_recall_at_5": 0.9733333333333333,
+        "val_recall_at_10": 0.9933333333333333,
+        "val_map": 0.9611025641025641
+      },
+      {
+        "epoch": 2,
+        "loss": 1.1933517561239355,
+        "sec": 8.4,
+        "vram_peak_mb": 870.0,
+        "lr_proj": 7.500000000000001e-05,
+        "lr_backbone": 7.500000000000001e-06,
+        "val_recall_at_1": 0.3233333333333333,
+        "val_recall_at_5": 0.9733333333333333,
+        "val_recall_at_10": 0.9933333333333333,
+        "val_map": 0.9692539682539683
+      },
+      {
+        "epoch": 3,
+        "loss": 1.1569588359664469,
+        "sec": 8.4,
+        "vram_peak_mb": 870.0,
+        "lr_proj": 4.131759111665349e-05,
+        "lr_backbone": 4.131759111665349e-06,
+        "val_recall_at_1": 0.3233333333333333,
+        "val_recall_at_5": 0.9733333333333333,
+        "val_recall_at_10": 0.9933333333333333,
+        "val_map": 0.9686819291819292
+      },
+      {
+        "epoch": 4,
+        "loss": 1.144849395050722,
+        "sec": 9.0,
+        "vram_peak_mb": 870.0,
+        "lr_proj": 1.1697777844051105e-05,
+        "lr_backbone": 1.1697777844051105e-06,
+        "val_recall_at_1": 0.3233333333333333,
+        "val_recall_at_5": 0.9733333333333333,
+        "val_recall_at_10": 0.9933333333333333,
+        "val_map": 0.9684517704517706
+      },
+      {
+        "epoch": 5,
+        "loss": 1.140349722960416,
+        "sec": 8.6,
+        "vram_peak_mb": 870.0,
+        "lr_proj": 0.0,
+        "lr_backbone": 0.0,
+        "val_recall_at_1": 0.3233333333333333,
+        "val_recall_at_5": 0.9733333333333333,
+        "val_recall_at_10": 0.9933333333333333,
+        "val_map": 0.9684517704517706
+      }
+    ]
+  }
+]

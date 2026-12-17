@@ -1,0 +1,19 @@
+{
+  "exp": "C",
+  "model_id": "openai/clip-vit-base-patch32",
+  "image_size": 224,
+  "seed": 0,
+  "data": {
+    "train_index": "data/splits/train_index.json",
+    "val_index": "data/splits/val_index.json"
+  },
+  "instances_per_batch": 16,
+  "views_per_instance": 4,
+  "epochs": 5,
+  "lr_projection": 0.0001,
+  "lr_backbone": 0.00001,
+  "weight_decay": 0.01,
+  "temperature": 0.07,
+  "amp_dtype": "bf16",
+  "note": "视觉投影层 + 视觉塔最后一个 Transformer Block（encoder.layers[-1]）解冻，其余冻结"
+}

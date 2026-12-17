@@ -1,0 +1,11 @@
+{
+  "exp": "A",
+  "model_id": "openai/clip-vit-base-patch32",
+  "image_size": 224,
+  "seed": 0,
+  "data": {
+    "train_index": "data/splits/train_index.json",
+    "val_index": "data/splits/val_index.json"
+  },
+  "note": "零样本基线：不更新任何参数，评测预训练 CLIP 视觉塔在 val 上的初始检索性能"
+}
