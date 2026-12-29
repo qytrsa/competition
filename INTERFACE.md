@@ -57,7 +57,10 @@ embed_dim, compile_ok, fallback_ops
 ## 后续里程碑接口（预告）
 
 - **01/25 起（E4）**：甲每出一个候选权重 → 乙 24h 内完成编译+剖析回填时延 →
-  两人共同更新帕累托散点
+  两人共同更新帕累托散点。甲已备好实例级训练与 swap-aware 评测管线
+  `train/e04_image_towers/`：run 目录五件套中的 `metrics.json` 先写
+  `latency_query_ms/latency_gallery_ms/latency_sum_ms/compile_ok` 为 null、
+  `fallback_ops` 为 []，`profile.json` 占位，待乙按 run_id 回填。
 - **01/18（E7 里程碑）**：甲交付 v2 验证集 = SOP 白底集（32 query）+
   **合成场景集**（SOP 前景 × COCO 真实场景背景，含精确掩码的同场景挖空与
   同款替换难负，自采拍摄已取消）→ 乙更新评测数据加载

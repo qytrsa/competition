@@ -1,0 +1,25 @@
+{
+  "model_key": "mobileclip2_s0",
+  "freeze_policy": "last_block",
+  "internal_size": 224,
+  "seed": 0,
+  "data": {
+    "sop_root": "data/raw/Stanford_Online_Products",
+    "train_index": "data/splits/train_index.csv",
+    "scene_index": "data/splits/scenes_val_index.json"
+  },
+  "instances_per_batch": 16,
+  "views_per_instance": 4,
+  "epochs": 5,
+  "lr_head": 0.0001,
+  "lr_last_block": 0.00001,
+  "weight_decay": 0.01,
+  "temperature": 0.07,
+  "warmup_ratio": 0.05,
+  "grad_clip": 1.0,
+  "amp_dtype": "bf16",
+  "eval_batch_size": 64,
+  "num_workers": 8,
+  "alpha_grid": [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0],
+  "note": "E4 极低预算备选：MobileCLIP2-S0（12-29 零样本预筛 scene mAP 0.3120 @α=0.9）；last_block=stage4 最后一个 block + trunk.head，文本塔冻结"
+}
