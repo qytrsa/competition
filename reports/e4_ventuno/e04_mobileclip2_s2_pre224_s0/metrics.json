@@ -1,0 +1,36 @@
+{
+  "recall_at_1": 0.14456431878306877,
+  "recall_at_5": 0.27208167989417986,
+  "recall_at_10": 0.34580853174603177,
+  "map": 0.32137712511803596,
+  "alpha": 0.8,
+  "index_sha256": "e41fe42b6ded40015dcc1b99802b45c45c8e108ee242bb32efff353e726007d4",
+  "n_query": 96,
+  "n_gallery": 288,
+  "label_mode": "swap_aware",
+  "run_id": "e04_mobileclip2_s2_pre224_s0",
+  "model_key": "mobileclip2_s2",
+  "embed_dim": 512,
+  "accuracy_scope": "local ONNX Runtime CPU, synthetic scenes, prior to compilation",
+  "latency_scope": "AI Hub mean of all_inference_times, ms",
+  "compile_ok": true,
+  "profile_ok": true,
+  "fallback_ops": [],
+  "latency_query_ms": 11.03653,
+  "latency_gallery_ms": 7.82568,
+  "latency_sum_ms": 18.86221,
+  "pytorch_resize_check": {
+    "direct_224": {
+      "map": 0.32545486943873725,
+      "recall_at_10": 0.358234126984127
+    },
+    "external_512_internal_224": {
+      "map": 0.32137712511803596,
+      "recall_at_10": 0.34580853174603177
+    },
+    "index_sha256": "e41fe42b6ded40015dcc1b99802b45c45c8e108ee242bb32efff353e726007d4",
+    "model_key": "mobileclip2_s2",
+    "weights_sha256": "92f6bdcf3665a31eb05b83e41e3de665055a9dfe2f8ed8274fcf7ee08c692d68",
+    "alpha": 0.8
+  }
+}

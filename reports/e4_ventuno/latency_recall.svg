@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" viewBox="0 0 900 434" width="900" height="434">
+<title id="title">E4 预训练模型的时延与合成集 Recall@10</title>
+<desc id="desc">横轴为 VENTUNO Q 两路均值之和。纵轴为本地 ONNX 在合成场景上的召回率。MobileCLIP2-S0 最快，SigLIP-B/16 召回率最高。</desc>
+<rect width="900" height="434" rx="12" fill="#f8fafc"/>
+<g font-family="Arial, Microsoft YaHei, sans-serif" font-size="16" fill="#41516a">
+<text x="36" y="38" font-size="20" font-weight="700" fill="#142a42">Recall@10 · 本地 ONNX 合成集</text>
+<text x="870" y="38" text-anchor="end" fill="#006a66">越靠左越快，越靠上召回率越高</text>
+<path d="M80.0 84 V354" stroke="#e0e8ef"/>
+<text x="80.0" y="380" text-anchor="middle">0</text>
+<path d="M218.0 84 V354" stroke="#e0e8ef"/>
+<text x="218.0" y="380" text-anchor="middle">10</text>
+<path d="M356.0 84 V354" stroke="#e0e8ef"/>
+<text x="356.0" y="380" text-anchor="middle">20</text>
+<path d="M494.0 84 V354" stroke="#e0e8ef"/>
+<text x="494.0" y="380" text-anchor="middle">30</text>
+<path d="M632.0 84 V354" stroke="#e0e8ef"/>
+<text x="632.0" y="380" text-anchor="middle">40</text>
+<path d="M770.0 84 V354" stroke="#e0e8ef"/>
+<text x="770.0" y="380" text-anchor="middle">50</text>
+<path d="M80 354.0 H839" stroke="#d2dde7"/>
+<text x="67" y="354.0" dy="6" text-anchor="end">30%</text>
+<path d="M80 294.0 H839" stroke="#d2dde7"/>
+<text x="67" y="294.0" dy="6" text-anchor="end">34%</text>
+<path d="M80 234.0 H839" stroke="#d2dde7"/>
+<text x="67" y="234.0" dy="6" text-anchor="end">38%</text>
+<path d="M80 174.0 H839" stroke="#d2dde7"/>
+<text x="67" y="174.0" dy="6" text-anchor="end">42%</text>
+<path d="M80 114.0 H839" stroke="#d2dde7"/>
+<text x="67" y="114.0" dy="6" text-anchor="end">46%</text>
+<path d="M80 84 V354 H839" stroke="#7990a5" fill="none"/>
+<text x="460" y="414" text-anchor="middle">VENTUNO Q · 查询端与图库端推理均值之和（ms）</text>
+<g transform="translate(209.7 315.8)" text-anchor="start">
+<circle r="12" fill="#00675b" opacity=".14"/><circle r="6" fill="#00675b"/>
+<text x="18" y="-2" font-size="18" font-weight="700" fill="#00675b">MobileCLIP2-S0</text>
+<text x="18" y="19">9.40 ms  ·  32.54%</text>
+</g>
+<g transform="translate(340.3 285.3)" text-anchor="start">
+<circle r="12" fill="#1f55a6" opacity=".14"/><circle r="6" fill="#1f55a6"/>
+<text x="18" y="-21" font-size="18" font-weight="700" fill="#1f55a6">MobileCLIP2-S2</text>
+<text x="18" y="0">18.86 ms  ·  34.58%</text>
+</g>
+<g transform="translate(754.9 116.3)" text-anchor="end">
+<circle r="12" fill="#7e4085" opacity=".14"/><circle r="6" fill="#7e4085"/>
+<text x="-18" y="-2" font-size="18" font-weight="700" fill="#7e4085">SigLIP-B/16</text>
+<text x="-18" y="19">48.90 ms  ·  45.85%</text>
+</g>
+</g>
+</svg>

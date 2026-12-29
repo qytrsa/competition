@@ -1,0 +1,36 @@
+{
+  "recall_at_1": 0.148036541005291,
+  "recall_at_5": 0.35191385582010587,
+  "recall_at_10": 0.45846560846560847,
+  "map": 0.415525922689955,
+  "alpha": 0.9,
+  "index_sha256": "e41fe42b6ded40015dcc1b99802b45c45c8e108ee242bb32efff353e726007d4",
+  "n_query": 96,
+  "n_gallery": 288,
+  "label_mode": "swap_aware",
+  "run_id": "e04_siglip_b16_pre224_s0",
+  "model_key": "siglip_b16",
+  "embed_dim": 768,
+  "accuracy_scope": "local ONNX Runtime CPU, synthetic scenes, prior to compilation",
+  "latency_scope": "AI Hub mean of all_inference_times, ms",
+  "compile_ok": true,
+  "profile_ok": true,
+  "fallback_ops": [],
+  "latency_query_ms": 26.48066,
+  "latency_gallery_ms": 22.42334,
+  "latency_sum_ms": 48.904,
+  "pytorch_resize_check": {
+    "direct_224": {
+      "map": 0.4239853843116082,
+      "recall_at_10": 0.46664599867724865
+    },
+    "external_512_internal_224": {
+      "map": 0.415525922689955,
+      "recall_at_10": 0.45846560846560847
+    },
+    "index_sha256": "e41fe42b6ded40015dcc1b99802b45c45c8e108ee242bb32efff353e726007d4",
+    "model_key": "siglip_b16",
+    "weights_sha256": "81942ea8c09b9e41963357cca5d2682118bf7eb7491c2ae51a28bc4f4f95b194",
+    "alpha": 0.9
+  }
+}

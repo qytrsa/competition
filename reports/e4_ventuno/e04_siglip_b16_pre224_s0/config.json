@@ -1,0 +1,109 @@
+{
+  "query": {
+    "model_key": "siglip_b16",
+    "model": "ViT-B-16-SigLIP",
+    "pretrained": "webli",
+    "revision": "41f575766f40e752fdd1383e9565b7f02388c1c4",
+    "weights_sha256": "81942ea8c09b9e41963357cca5d2682118bf7eb7491c2ae51a28bc4f4f95b194",
+    "repo": "timm/ViT-B-16-SigLIP",
+    "alpha": 0.9,
+    "resize": "bilinear",
+    "external": 512,
+    "internal": 224,
+    "embed_dim": 768,
+    "mean": [
+      0.5,
+      0.5,
+      0.5
+    ],
+    "std": [
+      0.5,
+      0.5,
+      0.5
+    ],
+    "torch": "2.15.0+cpu",
+    "timm": "1.0.32",
+    "open_clip": "4.3.0",
+    "ort": "1.32.0",
+    "text_checks": {
+      "encoder_error_same_ids": 0.0,
+      "scene_classes": 10,
+      "scene_mismatches": [],
+      "extra_examples": 11,
+      "extra_mismatches": [
+        "multicolored notebook",
+        "thermos"
+      ]
+    },
+    "reparameterize": false,
+    "inputs": {
+      "query_image": [
+        "tensor(float)",
+        [
+          1,
+          3,
+          512,
+          512
+        ]
+      ],
+      "text_input": [
+        "tensor(int32)",
+        [
+          1,
+          77
+        ]
+      ]
+    },
+    "onnx_sha256": "a01eb5c8ef374d13c28a80592f12afa711f382c5164de7cd47ef1758791fd4d1",
+    "opset": 17,
+    "max_abs_error": 3.019813448190689e-06,
+    "side": "query",
+    "run_id": "e04_siglip_b16_pre224_s0",
+    "bytes": 814708978
+  },
+  "gallery": {
+    "model_key": "siglip_b16",
+    "model": "ViT-B-16-SigLIP",
+    "pretrained": "webli",
+    "revision": "41f575766f40e752fdd1383e9565b7f02388c1c4",
+    "weights_sha256": "81942ea8c09b9e41963357cca5d2682118bf7eb7491c2ae51a28bc4f4f95b194",
+    "repo": "timm/ViT-B-16-SigLIP",
+    "alpha": 0.9,
+    "resize": "bilinear",
+    "external": 512,
+    "internal": 224,
+    "embed_dim": 768,
+    "mean": [
+      0.5,
+      0.5,
+      0.5
+    ],
+    "std": [
+      0.5,
+      0.5,
+      0.5
+    ],
+    "torch": "2.15.0+cpu",
+    "timm": "1.0.32",
+    "open_clip": "4.3.0",
+    "ort": "1.32.0",
+    "reparameterize": false,
+    "inputs": {
+      "gallery_image": [
+        "tensor(float)",
+        [
+          1,
+          3,
+          512,
+          512
+        ]
+      ]
+    },
+    "onnx_sha256": "71fc2db89bc058e45f73d1dcf64410442e3900771c840797d8dac72c5fd9c987",
+    "opset": 17,
+    "max_abs_error": 3.356020897626877e-06,
+    "side": "gallery",
+    "run_id": "e04_siglip_b16_pre224_s0",
+    "bytes": 371675268
+  }
+}

@@ -79,6 +79,15 @@ def collect(run):
         p = profile(root/f"{side}_profile.json")
         p.update({k:jobs[k] for k in ("device", "sdk", "compile_version", "profile_version",
                                        "compile_success", "profile_success", "profile_checked")})
+        p["compile_options"] = jobs.get("compile_options", "")
+        p["prior_failed_compiles"] = []
+        for failed in jobs.get("failed_attempts", []):
+            if failed["compile_success"] is not False:
+                raise ValueError("Expected a failed compile in the retry history")
+            p["prior_failed_compiles"].append({k:failed[k] for k in (
+                "compile_options", "compile_version", "compile_checked", "compile_success")})
+            events.append(dict(side=side, action="compile", job_id=failed["compile"],
+                               checked_utc=failed["compile_checked"], success=False))
         profiles[side] = p
         events.extend(dict(side=side, action=k, job_id=jobs[k],
                            checked_utc=jobs[k+"_checked"], success=jobs[k+"_success"])

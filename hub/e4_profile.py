@@ -18,7 +18,56 @@ def now():
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
 
-def run(key, side, suffix, submit):
+def compile_options(key, side):
+    if side == "query" and key in ("mobileclip2_s0", "mobileclip2_s2"):
+        return "--truncate_64bit_tensors"
+    return ""
+
+
+def prepare_compile(info, options, retry):
+    previous = info.get("compile_options", "")
+    if "compile" in info and previous != options:
+        if not (retry and info.get("compile_success") is False and "source" in info
+                and "profile" not in info and options and not previous):
+            raise ValueError("Different compile options. Use a new run or explicitly retry a failed default compile.")
+        failed = {k: info.pop(k) for k in list(info) if k == "compile" or k.startswith("compile_")}
+        failed["compile_options"] = previous
+        info.setdefault("failed_attempts", []).append(failed)
+    info["compile_options"] = options
+
+
+def verify_remote(root, info, cfg):
+    """Read existing jobs only. Bind the local raw profile to this exact compile."""
+    side = info["side"]
+    label = root.parent.name + "_" + side
+    c = hub.get_job(info["compile"])
+    p = hub.get_job(info["profile"])
+    if not (c.get_status().success and p.get_status().success
+            and c.name == label and p.name == label + "_profile"
+            and c.model.model_id == info["source"]
+            and p.device.name == c.device.name == info["device"]
+            and c.options == info.get("compile_options", "")):
+        raise ValueError("Unexpected cloud job, device, status or compile options")
+    model = c.get_target_model()
+    if model.model_id != p.model.model_id:
+        raise ValueError("Profile did not use the compiled model")
+    types = {"tensor(float)": "float32", "tensor(int32)": "int32"}
+    expected = {k: (tuple(shape), types[t]) for k, (t, shape) in cfg["inputs"].items()}
+    if c.shapes != expected or p.shapes != expected:
+        raise ValueError("Cloud input signature differs from the saved ONNX")
+    path = root / (side + "_profile.json")
+    # The SDK returns memory ranges as tuples. Its JSON writer stores them as arrays.
+    if json.loads(json.dumps(p.download_profile())) != json.loads(path.read_text(encoding="utf8")):
+        raise ValueError("Local and remote profiles differ")
+    for attempt in info.get("failed_attempts", []):
+        old = hub.get_job(attempt["compile"])
+        if old.model.model_id != info["source"] or not old.get_status().failure:
+            raise ValueError("Unexpected retry source or status")
+    print(label, "verified", model.model_type.name, p.hub_version, flush=True)
+    return True
+
+
+def run(key, side, suffix, submit, retry=False, verify=False):
     root = ROOT / "runs" / f"e04_{key}_{suffix}_s0" / "exports"
     cfg = json.loads((root / (side + "_config.json")).read_text(encoding="utf8"))
     onnx = root / (side + ".onnx")
@@ -31,8 +80,11 @@ def run(key, side, suffix, submit):
     info = json.loads(state.read_text()) if state.exists() else {
         "onnx_sha256": digest, "sdk": str(hub.__version__), "created": now(),
         "device": "Arduino VENTUNO Q", "run_id": root.parent.name, "side": side}
-    if info["onnx_sha256"] != digest:
+    if (info["onnx_sha256"] != digest or info["run_id"] != root.parent.name
+            or info["side"] != side or cfg["run_id"] != root.parent.name):
         raise ValueError("Separate run required")
+    if verify:
+        return verify_remote(root, info, cfg)
     if not submit:
         print(root.parent.name, side, digest, "local manifest verified")
         return True
@@ -73,6 +125,9 @@ def run(key, side, suffix, submit):
 
     device = hub.Device(info["device"])
     label = root.parent.name + "_" + side
+    options = compile_options(key, side)
+    prepare_compile(info, options, retry)
+    save()
     if "compile" not in info and "source" not in info:
         print(label, "upload", onnx.stat().st_size, now(), flush=True)
         source = hub.upload_model(str(onnx), name=label)
@@ -80,7 +135,7 @@ def run(key, side, suffix, submit):
         save()
         print(label, "upload complete", now(), flush=True)
     compile_job = launch("compile", lambda: hub.submit_compile_job(
-        model=hub.get_model(info["source"]), device=device, name=label))
+        model=hub.get_model(info["source"]), device=device, name=label, options=options))
     profile = launch("profile", lambda: hub.submit_inference_job(
         model=compile_job.get_target_model(), device=device, name=label + "_profile",
         inputs=None, profile=True))
@@ -98,8 +153,13 @@ def run(key, side, suffix, submit):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
-    p.add_argument("--submit", action="store_true", help="upload to AI Hub and profile")
+    mode = p.add_mutually_exclusive_group()
+    mode.add_argument("--submit", action="store_true", help="upload to AI Hub and profile")
+    mode.add_argument("--verify-remote", action="store_true",
+                      help="read back existing cloud jobs and compare local profiles without submitting")
     p.add_argument("--verbose", action="store_true")
+    p.add_argument("--retry-failed-default", action="store_true",
+                   help="Reuse a failed MobileCLIP2 query source with the int64 conversion option")
     p.add_argument("--models", nargs="+", choices=KEYS, default=KEYS)
     p.add_argument("--side", choices=["query", "gallery"], required=True)
     p.add_argument("--suffix", default="pre224")
@@ -110,7 +170,9 @@ if __name__ == "__main__":
         p.error("Use an alphanumeric variant")
     failed = []
     with ThreadPoolExecutor(3) as ex:
-        jobs = {k: ex.submit(run, k, args.side, args.suffix, args.submit) for k in dict.fromkeys(args.models)}
+        jobs = {k: ex.submit(run, k, args.side, args.suffix, args.submit, args.retry_failed_default,
+                             args.verify_remote)
+                for k in dict.fromkeys(args.models)}
         for k, job in jobs.items():
             try:
                 job.result()

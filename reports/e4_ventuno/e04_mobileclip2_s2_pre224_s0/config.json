@@ -1,0 +1,106 @@
+{
+  "query": {
+    "model_key": "mobileclip2_s2",
+    "model": "MobileCLIP2-S2",
+    "pretrained": "dfndr2b",
+    "revision": "ac6b37c8fc40b62b623d09ed228a6f0c9bc29fe6",
+    "weights_sha256": "92f6bdcf3665a31eb05b83e41e3de665055a9dfe2f8ed8274fcf7ee08c692d68",
+    "repo": "timm/MobileCLIP2-S2-OpenCLIP",
+    "alpha": 0.8,
+    "resize": "bilinear",
+    "external": 512,
+    "internal": 224,
+    "embed_dim": 512,
+    "mean": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "std": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "torch": "2.15.0+cpu",
+    "timm": "1.0.32",
+    "open_clip": "4.3.0",
+    "ort": "1.32.0",
+    "text_checks": {
+      "encoder_error_same_ids": 0.0,
+      "scene_classes": 10,
+      "scene_mismatches": [],
+      "extra_examples": 11,
+      "extra_mismatches": []
+    },
+    "reparameterize": true,
+    "inputs": {
+      "query_image": [
+        "tensor(float)",
+        [
+          1,
+          3,
+          512,
+          512
+        ]
+      ],
+      "text_input": [
+        "tensor(int32)",
+        [
+          1,
+          77
+        ]
+      ]
+    },
+    "onnx_sha256": "843470d0a0780ffe139a6e3c7abbcab5b1557af30e02e406aac4e6bf8d7f1566",
+    "opset": 17,
+    "max_abs_error": 6.705522537231445e-07,
+    "side": "query",
+    "run_id": "e04_mobileclip2_s2_pre224_s0",
+    "bytes": 396897799
+  },
+  "gallery": {
+    "model_key": "mobileclip2_s2",
+    "model": "MobileCLIP2-S2",
+    "pretrained": "dfndr2b",
+    "revision": "ac6b37c8fc40b62b623d09ed228a6f0c9bc29fe6",
+    "weights_sha256": "92f6bdcf3665a31eb05b83e41e3de665055a9dfe2f8ed8274fcf7ee08c692d68",
+    "repo": "timm/MobileCLIP2-S2-OpenCLIP",
+    "alpha": 0.8,
+    "resize": "bilinear",
+    "external": 512,
+    "internal": 224,
+    "embed_dim": 512,
+    "mean": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "std": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "torch": "2.15.0+cpu",
+    "timm": "1.0.32",
+    "open_clip": "4.3.0",
+    "ort": "1.32.0",
+    "reparameterize": true,
+    "inputs": {
+      "gallery_image": [
+        "tensor(float)",
+        [
+          1,
+          3,
+          512,
+          512
+        ]
+      ]
+    },
+    "onnx_sha256": "2b0a1b051a41be20308d539e713ae3ecc3fa2a5a0a6dd0a840b2c79a7442f5bd",
+    "opset": 17,
+    "max_abs_error": 8.344650268554688e-07,
+    "side": "gallery",
+    "run_id": "e04_mobileclip2_s2_pre224_s0",
+    "bytes": 143044642
+  }
+}

@@ -63,10 +63,68 @@ class E4ReportTests(TestCase):
         with self.assertRaises(ValueError):
             e4.collect(self.run)
 
+    def test_retry_preserves_failure_locally_and_redacts_ids(self):
+        from e4_profile import compile_options, prepare_compile
+        path = self.exp/"query_jobs.json"
+        successful = e4.read(path)
+        job = {k:v for k,v in successful.items() if not k.startswith("profile")}
+        job.update(source="private-source", compile_success=False, compile="previous-private-id")
+        options = compile_options(self.key, "query")
+        self.assertEqual(options, "--truncate_64bit_tensors")
+        self.assertEqual(compile_options("siglip_b16","query"), "")
+        self.assertEqual(compile_options(self.key,"gallery"), "")
+        with self.assertRaises(ValueError):
+            prepare_compile(job, options, False)
+        with self.assertRaises(ValueError):
+            prepare_compile(successful, options, True)
+        prepare_compile(job, options, True)
+        self.assertNotIn("compile", job)
+        self.assertEqual(job["source"], "private-source")
+        job.update(successful)
+        prepare_compile(job, options, True)
+        e4.write(path, job)
+        e4.build(self.key, "pre224", True)
+        public = self.base/"reports"/"e4_ventuno"/self.run.name/"profile.json"
+        self.assertEqual(e4.read(public)["query"]["compile_options"], options)
+        self.assertEqual(len(e4.read(public)["query"]["prior_failed_compiles"]), 1)
+        self.assertNotIn("private", public.read_text())
+        events = [json.loads(x) for x in (self.run/"events.jsonl").read_text().splitlines()]
+        self.assertEqual([e["job_id"] for e in events if not e["success"]], ["previous-private-id"])
+
     def test_changed_weights(self):
         (self.exp/"gallery.onnx").write_bytes(b"changed")
         with self.assertRaises(ValueError):
             e4.collect(self.run)
+
+    def test_cloud_check_is_read_only_and_detects_mismatch(self):
+        import e4_profile as runner
+        job = e4.read(self.exp/"gallery_jobs.json")
+        job.update(source="source", compile="compile", profile="profile")
+        cfg = {"inputs": {"gallery_image": ["tensor(float)", [1, 3, 512, 512]]}}
+        stored = e4.read(self.exp/"gallery_profile.json")
+        with mock.patch.object(runner, "hub") as api:
+            c, p = mock.Mock(), mock.Mock()
+            api.get_job.side_effect = {"compile":c, "profile":p}.__getitem__
+            c.name = self.run.name + "_gallery"
+            p.name = c.name + "_profile"
+            c.model.model_id = "source"
+            c.options = ""
+            c.get_target_model.return_value.model_id = p.model.model_id = "compiled"
+            c.device.name = p.device.name = job["device"]
+            c.shapes = p.shapes = {"gallery_image": ((1,3,512,512), "float32")}
+            c.get_status.return_value.success = p.get_status.return_value.success = True
+            p.download_profile.return_value = stored
+            self.assertTrue(runner.verify_remote(self.exp, job, cfg))
+            p.model.model_id = "wrong"
+            with self.assertRaises(ValueError):
+                runner.verify_remote(self.exp, job, cfg)
+            p.model.model_id = "compiled"
+            stored["execution_summary"]["all_inference_times"][0] += 1
+            with self.assertRaises(ValueError):
+                runner.verify_remote(self.exp, job, cfg)
+            api.upload_model.assert_not_called()
+            api.submit_compile_job.assert_not_called()
+            api.submit_inference_job.assert_not_called()
 
     def test_empty_samples(self):
         raw = self.exp/"query_profile.json"

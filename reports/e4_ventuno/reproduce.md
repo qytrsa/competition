@@ -28,10 +28,20 @@ python hub/test_e4_report.py
 ~~~sh
 python hub/e4_profile.py --side gallery --submit
 python hub/e4_profile.py --side query --submit
+python hub/e4_profile.py --side gallery --verify-remote
+python hub/e4_profile.py --side query --verify-remote
 python hub/e4_report.py
 ~~~
 
-使用 Arduino VENTUNO Q、batch=1、SDK 默认编译选项，剖析使用平台生成的输入。按分支保存源模型、编译和剖析任务 ID。网络中断后以相同参数重跑，复用已保存的任务。若任务已创建但 ID 尚未落盘，先在工作台按运行名核对。失败任务不会自动记为通过。
+使用 Arduino VENTUNO Q、batch=1，剖析使用平台生成的输入。SigLIP 两端和 MobileCLIP2 图库端使用默认编译选项。MobileCLIP2 两个查询端在默认编译时均因 int64 中间张量失败。脚本已为这两项指定 `--truncate_64bit_tensors`，外部文本仍为 int32 [1,77]。脚本只在这两个查询端使用该选项。首次复现可直接使用以上命令。
+
+脚本按分支保存源模型、编译和剖析任务 ID。网络中断后以相同参数重跑，复用已保存的任务。若任务已创建但 ID 尚未落盘，先在工作台按运行名核对。`--verify-remote` 仅读取本地记录中已有的任务，核对输入规格、编译产物、设备和完整剖析数据，需要该工作台的访问权。
+
+若仍持有上述两项旧版默认编译失败的记录，核对错误日志后可执行以下命令。它复用已上传的模型，并保留失败记录。
+
+~~~sh
+python hub/e4_profile.py --side query --models mobileclip2_s0 mobileclip2_s2 --submit --retry-failed-default
+~~~
 
 每个本地 run 下保留 `config.json`、`metrics.json`、`events.jsonl`、`profile.json`、`conclusion.txt` 及原始 `exports/`。无训练，事件日志记录设备任务。汇总脚本要求两路任务成功、模型校验值与评测索引一致，才会写入报告。显式添加 `--stage-report` 会将配置、指标和剖析摘要写入本目录，不会执行 git 提交。原始模型、任务 ID、工作台链接和原始日志留在本地。
 
@@ -40,3 +50,4 @@ python hub/e4_report.py
 - `metrics.json` 中 `latency_query_ms`、`latency_gallery_ms` 是两个独立 profile 各自样本的均值。`latency_sum_ms` 为两者之和，不含首次加载、预处理脚本、检索排序或网络耗时。分支中位数和 P90 分开看。
 - `profile.json` 的 `samples_us` 保留单次时延，单位微秒，除以 1000 转为毫秒。`unit_counts` 按逐层记录行数统计，非 NPU 条目含耗时为零的行。`by_type` 的占比以逐层明细耗时之和为分母，仅用于定位热点。逐层合计不能作为推理时延。
 - 每个模型每个分支只有一次独立剖析。任务内的重复测量无法证明跨任务稳定性。精度来自本地 ONNX，云端剖析不验证编译后特征或检索精度。
+- `compile_options` 为空字符串代表未追加编译选项，`prior_failed_compiles` 保留重试前的失败信息。部分任务的 SDK 返回空的 `profile_version`，该字段按原值保留。
