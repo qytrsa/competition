@@ -4,6 +4,8 @@
 
 [E6 · COIL-100 微调对照与 E8 结构分析](train/e06_coil100/README.md)（探索实验，含图库重叠说明）
 
+[E7 · 合成场景索引 swap_class_id 修正与 CLIP 512/224 零样本锚点](reports/e7_scene_index_anchor_1229.md)（新标签，2026-12-29）
+
 ## 本地复现
 
 从仓库根目录运行。评测只需要 NumPy 和 Pillow。完整导出环境的直接依赖见 [requirements.lock](requirements.lock)，实测使用 Windows、Python 3.13.15 和 CPU 版 PyTorch。版本表不包含传递依赖，未验证最低版本。
