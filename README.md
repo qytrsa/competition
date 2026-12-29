@@ -2,6 +2,8 @@
 
 [阶段 0 复核与时延表](reports/stage0.md) · [协作接口](INTERFACE.md) · [赛题页](https://lpcv.ai/2027LPCVC/tracks/track1/)
 
+[G0 乙方签字确认与 E1 样例时延状态](reports/g0_signoff.md)
+
 [E6 · COIL-100 微调对照与 E8 结构分析](train/e06_coil100/README.md)（探索实验，含图库重叠说明）
 
 [E7 · 合成场景索引 swap_class_id 修正与 CLIP 512/224 零样本锚点](reports/e7_scene_index_anchor_1229.md)（新标签，2026-12-29）
